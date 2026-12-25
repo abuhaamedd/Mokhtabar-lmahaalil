@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مختبر المحاليل والسلامة | السنة الثالثة إعدادي - المغرب</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Cairo','Tajawal',system-ui,sans-serif;background:#020617;}
+  ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:#1e293b}::-webkit-scrollbar-thumb{background:#0891b2;border-radius:99px}
+  .ph-seg{flex:1;min-width:0;height:100%;color:#fff;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center;border-left:1px solid rgba(255,255,255,.35);text-shadow:0 1px 3px rgba(0,0,0,.6);transition:.2s;cursor:pointer}
+  .ph-seg:last-child{border-left:none}
+  button.ph-seg:hover{filter:brightness(1.25);transform:scaleY(1.12)}
+  .tool-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:16px;background:rgba(255,255,255,.055);border:2px solid rgba(255,255,255,.10);transition:.2s;min-height:96px;color:#e2e8f0}
+  .tool-btn:hover{transform:translateY(-3px);background:rgba(255,255,255,.12)}
+  .tool-btn.selected-tool{border-color:#22d3ee;background:rgba(8,145,178,.28);box-shadow:0 0 0 3px rgba(34,211,238,.18),0 12px 22px rgba(0,0,0,.28);color:#fff}
+  .hint-glow{animation:hintPulse 1s infinite!important;border-color:#facc15!important}
+  @keyframes hintPulse{0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,0)}50%{box-shadow:0 0 0 4px rgba(250,204,21,.65)}}
+  .option-btn{display:flex;gap:12px;width:100%;text-align:right;align-items:flex-start;padding:13px 14px;border-radius:16px;background:rgba(255,255,255,.055);border:2px solid rgba(255,255,255,.12);transition:.2s;font-weight:700;line-height:1.7;color:#e2e8f0}
+  .option-btn:hover:not(:disabled){background:rgba(34,211,238,.14);transform:translateY(-1px)}
+  .option-btn.correct{background:rgba(22,163,74,.30)!important;border-color:#4ade80!important;color:#fff}
+  .option-btn.wrong{background:rgba(220,38,38,.25)!important;border-color:#f87171!important;color:#fff;animation:shakeX .4s}
+  .option-btn:disabled{cursor:default}
+  .letter-badge{min-width:34px;height:34px;border-radius:10px;background:#164e63;border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-weight:900;color:#a5f3fc;flex-shrink:0}
+  .log-entry{display:flex;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);padding:10px 11px;border-radius:16px;animation:popIn .3s ease}
+  .tab-btn{flex:1;padding:9px 4px;border-radius:12px;font-weight:800;font-size:13px;background:rgba(255,255,255,.06);color:#cbd5e1;transition:.2s}
+  .tab-btn.active{background:#0891b2;color:#fff;box-shadow:0 6px 14px rgba(8,145,178,.35)}
+  .level-pill{padding:5px 12px;border-radius:99px;font-size:12px;font-weight:800;background:rgba(255,255,255,.07);color:#94a3b8;border:1px solid rgba(255,255,255,.1);transition:.25s}
+  .level-pill.active{background:linear-gradient(90deg,#0891b2,#059669);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(8,145,178,.4)}
+  .level-pill.done{background:rgba(34,197,94,.2);color:#86efac;border-color:rgba(74,222,128,.4)}
+  .safety-fill{height:100%;background:linear-gradient(90deg,#22c55e,#84cc16);border-radius:99px;transition:width .6s ease,background .6s}
+  .test-tube{width:118px;height:330px;border:4px solid rgba(186,230,253,.85);border-top:11px solid rgba(186,230,253,.9);border-radius:18px 18px 58px 58px;position:relative;background:linear-gradient(90deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 35%,rgba(255,255,255,.12));box-shadow:inset 0 0 22px rgba(255,255,255,.12),0 18px 30px rgba(0,0,0,.45);overflow:hidden;cursor:pointer;flex-shrink:0}
+  .test-tube::before{content:'';position:absolute;top:14px;bottom:24px;left:17px;width:13px;border-radius:99px;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.05));z-index:20;pointer-events:none}
+  .tube-liquid{position:absolute;left:6px;right:6px;bottom:6px;height:68%;border-radius:8px 8px 48px 48px;z-index:1;transition:background .8s ease;box-shadow:inset 0 8px 12px rgba(255,255,255,.25)}
+  .tube-precip{position:absolute;left:6px;right:6px;bottom:6px;height:0;z-index:5;border-radius:5px 5px 48px 48px;transition:height 1.1s ease;background-image:radial-gradient(circle at 20% 20%,rgba(255,255,255,.35),transparent 45%)}
+  .tube-ticks{position:absolute;top:36px;right:9px;width:18px;height:185px;z-index:6;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.55) 0 2px,transparent 2px 23px);opacity:.65;pointer-events:none}
+  .tube-rack{width:196px;height:30px;margin-top:-4px;background:linear-gradient(#b45309,#78350f);border:3px solid #451a03;border-radius:10px;box-shadow:0 10px 18px rgba(0,0,0,.4);position:relative;z-index:15}
+  .bubble{position:absolute;bottom:12px;border-radius:9999px;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(186,230,253,.45));border:1px solid rgba(255,255,255,.75);animation:bubbleRise 1.7s ease-in forwards;pointer-events:none}
+  @keyframes bubbleRise{to{transform:translateY(-195px);opacity:0}}
+  .drop-el{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:30px;opacity:0;z-index:40;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+  .drop-animation{animation:dropFall .65s ease-in forwards}
+  @keyframes dropFall{0%{opacity:0;transform:translate(-50%,-12px) scale(.7)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,152px) scale(1.15)}}
+  .tube-shake{animation:tubeShake .5s}
+  @keyframes tubeShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-2deg)}45%{transform:rotate(2deg)}70%{transform:rotate(-1deg)}}
+  .shake-animation{animation:shakeX .45s}
+  @keyframes shakeX{10%,90%{transform:translateX(-3px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+  .pop-in{animation:popIn .35s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes popIn{from{opacity:0;transform:scale(.93) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+  .float-slow{animation:floatY 5s ease-in-out infinite alternate}
+  @keyframes floatY{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-14px) rotate(3deg)}}
+  .hero-bubble{position:absolute;border-radius:9999px;border:2px solid rgba(255,255,255,.35);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.55),rgba(255,255,255,.05));animation:heroFloat 6s ease-in-out infinite alternate;pointer-events:none}
+  @keyframes heroFloat{from{transform:translateY(8px)}to{transform:translateY(-22px)}}
+  .score-float{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-weight:900;font-size:15px;z-index:60;animation:floatUp 1.2s ease-out forwards;pointer-events:none;text-shadow:0 2px 6px rgba(0,0,0,.6);white-space:nowrap}
+  .score-float.positive{color:#4ade80}.score-float.negative{color:#f87171}
+  @keyframes floatUp{to{transform:translate(-50%,-34px);opacity:0}}
+  .confetti-piece{position:fixed;top:-20px;z-index:9999;pointer-events:none;border-radius:3px}
+  .pict-diamond{width:46px;height:46px;transform:rotate(45deg);background:#dc2626;border:3px solid #fff;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;flex-shrink:0;box-shadow:0 6px 14px rgba(220,38,38,.35)}
+  .pict-diamond>span{transform:rotate(-45deg);font-size:21px;line-height:1}
+  .pict-diamond.big{width:112px;height:112px;border-radius:18px;border-width:5px}
+  .pict-diamond.big>span{font-size:46px}
+  .bench{background:linear-gradient(180deg,#92400e,#78350f 55%,#451a03);border-top:6px solid #b45309;box-shadow:0 -6px 18px rgba(0,0,0,.35),inset 0 3px 0 rgba(255,255,255,.18)}
+  .pulse-btn{animation:btnPulse 1.4s ease-in-out infinite}
+  @keyframes btnPulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}50%{box-shadow:0 0 0 9px rgba(34,197,94,0)}}
+  .ph-marker-tri{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid #facc15;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+  .dot-ion{width:16px;height:16px;border-radius:99px;border:2px solid rgba(255,255,255,.65);flex-shrink:0;box-shadow:inset 0 -3px 5px rgba(0,0,0,.3)}
+</style>
+</head>
+<body class="text-slate-100 min-h-screen overflow-x-hidden">
+
+<!-- خلفية زخرفية -->
+<div class="fixed inset-0 pointer-events-none z-0">
+  <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-cyan-500/15 blur-3xl"></div>
+  <div class="absolute top-1/2 -right-32 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl"></div>
+  <div class="absolute -bottom-32 left-1/3 w-80 h-80 rounded-full bg-violet-500/10 blur-3xl"></div>
+</div>
+
+<!-- الترويسة -->
+<header class="sticky top-0 z-40 backdrop-blur-xl bg-slate-900/85 border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center text-2xl shadow-lg shadow-cyan-500/30 float-slow flex-shrink-0">🧪</div>
+      <div class="min-w-0">
+        <div class="font-black text-base sm:text-lg leading-tight truncate">مختبر المحاليل المغربي</div>
+        <div class="text-[11px] text-cyan-300 font-bold truncate">المحاليل والسلامة • الثالثة إعدادي</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+      <span id="playerNameLabel" class="hidden md:inline-flex items-center gap-1 text-xs font-bold bg-white/5 border border-white/10 rounded-full px-3 py-1.5">👋 بطل الكيمياء</span>
+      <span id="scoreWrap" class="relative inline-flex items-center gap-1 text-xs sm:text-sm font-black bg-amber-400/15 border border-amber-300/30 text-amber-200 rounded-full px-3 py-1.5">💎 النقاط: <span id="scoreVal">0</span></span>
+      <span class="hidden sm:inline-flex items-center gap-1 text-xs sm:text-sm font-black bg-white/5 border border-white/10 rounded-full px-3 py-1.5">⏱️ <span id="timerVal">00:00</span></span>
+      <button id="soundBtn" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-white/15 transition text-lg" title="الصوت">🔊</button>
+      <button id="helpBtn" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-white/15 transition font-black" title="كيف ألعب؟">؟</button>
+    </div>
+  </div>
+</header>
+
+<main class="relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pb-16 pt-4">
+
+  <!-- ============ شاشة البداية ============ -->
+  <section id="startScreen">
+    <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-l from-cyan-700 via-teal-600 to-blue-800 border border-cyan-300/30 shadow-2xl shadow-cyan-900/50 px-5 sm:px-10 py-9 sm:py-12 text-center">
+      <span class="hero-bubble" style="width:52px;height:52px;left:6%;top:18%"></span>
+      <span class="hero-bubble" style="width:30px;height:30px;left:16%;top:62%;animation-delay:.8s"></span>
+      <span class="hero-bubble" style="width:66px;height:66px;right:7%;top:12%;animation-delay:1.4s"></span>
+      <span class="hero-bubble" style="width:26px;height:26px;right:20%;top:66%;animation-delay:.4s"></span>
+      <span class="absolute top-4 left-5 text-3xl float-slow hidden sm:block">⚗️</span>
+      <span class="absolute bottom-5 right-6 text-3xl float-slow hidden sm:block" style="animation-delay:1s">🔬</span>
+
+      <div class="flex flex-wrap justify-center gap-2 mb-4 text-[11px] sm:text-xs font-black">
+        <span class="bg-white/15 border border-white/25 rounded-full px-3 py-1">🇲🇦 المقرر المغربي</span>
+        <span class="bg-white/15 border border-white/25 rounded-full px-3 py-1">🎓 السنة الثالثة من التعليم الثانوي الإعدادي</span>
+        <span class="bg-amber-400/25 border border-amber-200/40 text-amber-100 rounded-full px-3 py-1">الفيزياء والكيمياء ⚛️</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl font-black leading-tight drop-shadow-lg">🧪 مختبر المحاليل <span class="text-amber-300">والسلامة</span></h1>
+      <p class="mt-4 text-base sm:text-xl text-cyan-50/95 leading-relaxed max-w-3xl mx-auto font-semibold">
+        قِس الحموضة بـ <b class="text-white">pH</b> 🎨، اكشف الأيونات بالرواسب الملوّنة 🔍، وتعلّم كيف تحمي نفسك والبيئة 🛡️
+        في مختبر افتراضي تفاعلي مليء بالتجارب المفاجئة!
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-2 mt-5 text-xs sm:text-sm font-bold">
+        <span class="bg-black/25 rounded-full px-3 py-1.5">🎨 قياس pH بالسلم والمؤشرات</span>
+        <span class="bg-black/25 rounded-full px-3 py-1.5">🔍 كشف Cu²⁺ و Fe³⁺ و Cl⁻ و SO₄²⁻</span>
+        <span class="bg-black/25 rounded-full px-3 py-1.5">🌧️ رواسب ملوّنة</span>
+        <span class="bg-black/25 rounded-full px-3 py-1.5">🌿 حماية الأودية والتربة</span>
+      </div>
+
+      <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-xl mx-auto">
+        <input id="nameInput" type="text" placeholder="✍️ اكتب اسمك يا بطل..." maxlength="20"
+          class="w-full sm:w-64 bg-white/95 text-slate-800 font-bold rounded-2xl px-4 py-3.5 outline-none ring-4 ring-white/20 focus:ring-amber-300 placeholder:text-slate-400 text-center">
+        <button id="startBtn" class="w-full sm:w-auto bg-gradient-to-l from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-900 font-black text-lg rounded-2xl px-8 py-3.5 shadow-xl shadow-orange-900/40 transition hover:scale-105 active:scale-95">
+          🚀 ابدأ التحدي في المختبر
+        </button>
+      </div>
+      <p class="mt-3 text-cyan-100/80 text-xs font-bold">12 مهمة • 3 مستويات • تحديات سلامة سريعة • نقاط ونجوم ذهبية ⭐</p>
+    </div>
+
+    <!-- بطاقات المستويات -->
+    <div class="grid md:grid-cols-3 gap-4 mt-6">
+      <div class="rounded-3xl bg-slate-900/80 border border-rose-400/25 p-5 shadow-xl hover:-translate-y-1 transition">
+        <div class="text-4xl mb-2">🎨</div>
+        <h3 class="font-black text-lg text-rose-200">المستوى 1: قياس pH</h3>
+        <p class="text-sm text-slate-300 leading-relaxed mt-1">حمضي أم قاعدي أم متعادل؟ استعمل المؤشر الملون وورق عباد الشمس واقرأ الدرجة من السلم 1–14.</p>
+        <div class="flex flex-wrap gap-1.5 mt-3 text-[11px] font-bold">
+          <span class="bg-rose-500/15 text-rose-200 rounded-full px-2 py-1">🍋 ليمون pH≈2</span>
+          <span class="bg-emerald-500/15 text-emerald-200 rounded-full px-2 py-1">💧 ماء pH=7</span>
+          <span class="bg-violet-500/15 text-violet-200 rounded-full px-2 py-1">🧼 صابون pH≈10</span>
+        </div>
+        <button class="start-level-btn mt-4 w-full bg-rose-500/90 hover:bg-rose-400 font-black rounded-xl py-2.5 transition" data-start-idx="0">ابدأ من هنا ▶</button>
+      </div>
+      <div class="rounded-3xl bg-slate-900/80 border border-cyan-400/25 p-5 shadow-xl hover:-translate-y-1 transition">
+        <div class="text-4xl mb-2">🔍</div>
+        <h3 class="font-black text-lg text-cyan-200">المستوى 2: الكشف عن الأيونات</h3>
+        <p class="text-sm text-slate-300 leading-relaxed mt-1">أضف الكاشف المناسب ولاحظ الراسب الملوّن: أزرق للنحاس، بني للحديد الثلاثي، أبيض للكلوريد والكبريتات.</p>
+        <div class="flex flex-wrap gap-1.5 mt-3 text-[11px] font-bold">
+          <span class="bg-cyan-500/15 text-cyan-200 rounded-full px-2 py-1">🧪 NaOH</span>
+          <span class="bg-slate-400/15 text-slate-200 rounded-full px-2 py-1">⚪ AgNO₃</span>
+          <span class="bg-amber-500/15 text-amber-200 rounded-full px-2 py-1">🧂 BaCl₂</span>
+        </div>
+        <button class="start-level-btn mt-4 w-full bg-cyan-600 hover:bg-cyan-500 font-black rounded-xl py-2.5 transition" data-start-idx="3">ابدأ من هنا ▶</button>
+      </div>
+      <div class="rounded-3xl bg-slate-900/80 border border-emerald-400/25 p-5 shadow-xl hover:-translate-y-1 transition">
+        <div class="text-4xl mb-2">🛡️</div>
+        <h3 class="font-black text-lg text-emerald-200">المستوى 3: السلامة والبيئة</h3>
+        <p class="text-sm text-slate-300 leading-relaxed mt-1">تعامل مع انسكاب الأحماض، افهم الأمطار الحمضية، وعادل مياه المصانع قبل صرفها في الأودية المغربية.</p>
+        <div class="flex flex-wrap gap-1.5 mt-3 text-[11px] font-bold">
+          <span class="bg-emerald-500/15 text-emerald-200 rounded-full px-2 py-1">🥽 نظارات وقفازات</span>
+          <span class="bg-teal-500/15 text-teal-200 rounded-full px-2 py-1">🌧️ مطر حمضي</span>
+          <span class="bg-lime-500/15 text-lime-200 rounded-full px-2 py-1">🏭 معالجة المياه</span>
+        </div>
+        <button class="start-level-btn mt-4 w-full bg-emerald-600 hover:bg-emerald-500 font-black rounded-xl py-2.5 transition" data-start-idx="8">ابدأ من هنا ▶</button>
+      </div>
+    </div>
+
+    <!-- سلم pH التفاعلي -->
+    <div class="rounded-3xl bg-slate-900/80 border border-white/10 p-5 sm:p-6 mt-6 shadow-xl">
+      <h3 class="font-black text-xl">🌈 جرّب سلم pH بنفسك! <span class="text-sm text-cyan-300 font-bold">انقر أي رقم لاكتشاف أمثلة من الحياة اليومية</span></h3>
+      <div dir="ltr" class="mt-4">
+        <div id="startPhScale" class="flex h-12 rounded-2xl overflow-hidden border-2 border-white/25 shadow-lg"></div>
+        <div class="flex justify-between text-xs font-black mt-2 px-1">
+          <span class="text-rose-300">◀ حمضي (أقل من 7) يذيب...</span>
+          <span class="text-emerald-300">7 متعادل</span>
+          <span class="text-violet-300">قاعدي (أكثر من 7) ▶</span>
+        </div>
+      </div>
+      <div id="phInfoText" class="mt-3 bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-sm leading-relaxed font-semibold text-slate-200">
+        👆 انقر رقماً في السلم أعلاه لترى: هل هذا المحلول حمضي أم قاعدي؟ وما الأمثلة عليه في المطبخ والطبيعة والمختبر؟
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4 mt-6">
+      <!-- كيف ألعب -->
+      <div id="howToPlay" class="rounded-3xl bg-slate-900/80 border border-white/10 p-5 sm:p-6 shadow-xl">
+        <h3 class="font-black text-xl mb-3">🎮 كيف ألعب؟ خطوات الكيميائي الصغير</h3>
+        <ol class="space-y-2.5 text-sm sm:text-[15px] font-semibold leading-relaxed text-slate-200">
+          <li class="flex gap-2.5"><span class="min-w-7 h-7 rounded-full bg-cyan-500 flex items-center justify-center font-black text-white text-sm">1</span> اختر أداة اختبار من <b>رف الكواشف</b> 🧪 (مؤشر ملون، NaOH، ورق عباد الشمس...)</li>
+          <li class="flex gap-2.5"><span class="min-w-7 h-7 rounded-full bg-cyan-500 flex items-center justify-center font-black text-white text-sm">2</span> انقر على <b>أنبوب الاختبار</b> لترى التفاعل: تغيّر اللون 🎨، راسب، فوران 💨...</li>
+          <li class="flex gap-2.5"><span class="min-w-7 h-7 rounded-full bg-cyan-500 flex items-center justify-center font-black text-white text-sm">3</span> اقرأ <b>دفتر الملاحظات</b> 📓 وسجل استنتاجك قبل الإجابة.</li>
+          <li class="flex gap-2.5"><span class="min-w-7 h-7 rounded-full bg-cyan-500 flex items-center justify-center font-black text-white text-sm">4</span> انقر <b>✍️ سجل إجابتي</b> واختر الجواب الصحيح لتكسب النجوم ⭐</li>
+        </ol>
+        <div class="mt-4 bg-amber-400/10 border border-amber-300/25 rounded-2xl px-4 py-3 text-sm font-bold text-amber-100">
+          💡 تلميح: اشطف الأنبوب 🔄 بين الاختبارات المختلفة لتلاحظ كل راسب بوضوح!
+        </div>
+      </div>
+      <!-- السلامة -->
+      <div class="rounded-3xl bg-slate-900/80 border border-white/10 p-5 sm:p-6 shadow-xl">
+        <h3 class="font-black text-xl mb-3">🛡️ رموز السلامة — انقر الرمز لتتعرف عليه</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <button class="pict-info flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-3 text-right transition" data-msg="☠️ سام: مادة قاتلة إذا ابتُلعت أو استُنشقت أو لامست الجلد. لا تلمسها أبداً واغسل يديك جيداً بعد العمل.">
+            <span class="pict-diamond"><span>☠️</span></span><span class="font-black text-sm">سام<br><span class="text-[11px] text-slate-400 font-bold">Toxique</span></span>
+          </button>
+          <button class="pict-info flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-3 text-right transition" data-msg="✋⚠️ مآكل (Corrosif): يتلف الجلد والعينين وبعض المعادن كالأحماض المركزة مثل HCl. ارتِدِ القفازات والنظارات دائماً.">
+            <span class="pict-diamond"><span>✋</span></span><span class="font-black text-sm">مآكل<br><span class="text-[11px] text-slate-400 font-bold">Corrosif</span></span>
+          </button>
+          <button class="pict-info flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-3 text-right transition" data-msg="🐟🌿 خطر على البيئة: يقتل الأسماك والنباتات المائية. لا تصب هذه المواد في البالوعات ولا في الأودية، بل اجمعها في النفايات الخطرة.">
+            <span class="pict-diamond"><span>🐟</span></span><span class="font-black text-sm">خطر بيئي<br><span class="text-[11px] text-slate-400 font-bold">Environnement</span></span>
+          </button>
+          <button class="pict-info flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-3 text-right transition" data-msg="🔥 قابل للاشتعال: ابتعد عن اللهب والنار، ولا تقرب المواد السريعة الالتهاب من البونسن Bunsen.">
+            <span class="pict-diamond"><span>🔥</span></span><span class="font-black text-sm">قابل للاشتعال<br><span class="text-[11px] text-slate-400 font-bold">Inflammable</span></span>
+          </button>
+        </div>
+        <ul class="mt-4 space-y-1.5 text-sm font-semibold text-slate-200">
+          <li>🥽 ارتِدِ دائماً النظارات 🥽 والقفازات 🧤 والمئزر قبل أي تجربة.</li>
+          <li>🚫 لا تتذوّق أبداً أي محلول في المختبر مهما كان شكله لذيذاً!</li>
+          <li>🧼 اغسل يديك بالماء والصابون قبل مغادرة المختبر.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="text-center text-slate-500 text-xs font-bold mt-8">محتوى تعليمي مطابق لمقرر الفيزياء والكيمياء للسنة الثالثة من التعليم الثانوي الإعدادي بالمغرب 🇲🇦 • المحاليل الحمضية والقاعدية • الكشف عن الأيونات • السلامة والبيئة</p>
+  </section>
+
+  <!-- ============ شاشة اللعبة ============ -->
+  <section id="gameScreen" class="hidden">
+    <!-- التقدم -->
+    <div class="rounded-2xl bg-slate-900/85 border border-white/10 px-4 py-3 shadow-xl">
+      <div class="flex flex-wrap items-center gap-2 justify-between">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="level-pill" data-level="1">🎨 المستوى 1: pH</span>
+          <span class="level-pill" data-level="2">🔍 المستوى 2: الأيونات</span>
+          <span class="level-pill" data-level="3">🛡️ المستوى 3: السلامة والبيئة</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-black">
+          <span>🛡️ السلامة</span>
+          <span class="w-28 sm:w-36 h-3 rounded-full bg-white/10 overflow-hidden inline-block"><span class="safety-fill block" style="width:100%"></span></span>
+          <span class="safety-text text-emerald-300">100%</span>
+          <span class="sm:hidden bg-white/5 border border-white/10 rounded-full px-2 py-1">⏱️ <span id="timerValMobile">00:00</span></span>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 mt-2.5">
+        <span id="missionProgressText" class="text-xs font-black text-cyan-200 whitespace-nowrap">المهمة 1 من 12</span>
+        <div class="flex-1 h-3 rounded-full bg-white/10 overflow-hidden">
+          <div id="missionProgressBar" class="h-full bg-gradient-to-l from-cyan-400 to-emerald-400 rounded-full transition-all duration-700" style="width:8%"></div>
+        </div>
+        <span class="text-sm">🧪</span>
+      </div>
+    </div>
+
+    <!-- بطاقة المهمة -->
+    <div class="rounded-3xl bg-gradient-to-l from-slate-900 to-slate-800/90 border border-cyan-400/20 p-4 sm:p-5 mt-4 shadow-xl">
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="missionLevelBadge" class="bg-cyan-500/20 text-cyan-200 border border-cyan-300/30 text-xs font-black rounded-full px-3 py-1">المستوى 1</span>
+        <span id="missionCounter" class="bg-white/5 text-slate-300 text-xs font-black rounded-full px-3 py-1">مهمة 1 / 12</span>
+        <span class="flex-1"></span>
+        <span class="text-amber-300 text-sm font-black hidden sm:inline">⭐ +200 للإجابة الصحيحة من أول مرة</span>
+      </div>
+      <h2 id="missionTitle" class="text-2xl sm:text-3xl font-black mt-2">...</h2>
+      <p id="missionContext" class="text-slate-300 font-semibold leading-relaxed mt-1 text-[15px]">...</p>
+      <div class="mt-3 bg-amber-400/10 border border-amber-300/25 rounded-2xl px-4 py-3">
+        <span class="font-black text-amber-200">🎯 المطلوب منك: </span><span id="missionObjective" class="font-bold text-amber-50">...</span>
+        <div id="reqList" class="flex flex-wrap gap-1.5 mt-2"></div>
+      </div>
+      <div id="hintBox" class="hidden mt-3 bg-violet-500/15 border border-violet-300/30 rounded-2xl px-4 py-3 text-sm font-bold text-violet-100">💡 <span id="hintText"></span></div>
+      <div class="flex flex-wrap items-center gap-2 mt-4">
+        <button id="hintBtn" class="bg-violet-600 hover:bg-violet-500 font-black rounded-xl px-4 py-2.5 text-sm transition">💡 تلميح <span class="opacity-80 text-xs">(−20 نقطة)</span></button>
+        <button id="resetTubeBtn" class="bg-white/8 hover:bg-white/15 border border-white/15 font-black rounded-xl px-4 py-2.5 text-sm transition bg-white/5">🔄 اشطف الأنبوب</button>
+        <span id="requirementsText" class="text-xs font-bold text-slate-400">🔒 أجرِ الاختبار المطلوب أولاً لتفتح زر الإجابة</span>
+        <span class="flex-1"></span>
+        <button id="answerBtn" class="font-black rounded-xl px-5 py-2.5 text-sm bg-slate-600 text-slate-300 transition">🔒 أجرِ الاختبار المطلوب أولاً</button>
+      </div>
+    </div>
+
+    <!-- شبكة المختبر -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mt-4">
+
+      <!-- رف الكواشف -->
+      <aside id="toolsCard" class="lg:col-span-3 order-2 lg:order-1 rounded-3xl bg-slate-900/85 border border-white/10 p-4 shadow-xl h-fit">
+        <h3 class="font-black text-lg">🧪 رف الكواشف والاختبارات</h3>
+        <p class="text-xs text-slate-400 font-bold mt-0.5">1) اختر أداة ← 2) انقر الأنبوب في المنصف</p>
+        <div id="toolsGrid" class="grid grid-cols-4 lg:grid-cols-2 gap-2 mt-3"></div>
+        <div id="toolInfo" class="mt-3 bg-cyan-500/10 border border-cyan-300/20 rounded-2xl px-3.5 py-3 text-[13px] leading-relaxed font-semibold text-cyan-50">
+          👆 اختر أداة اختبار من الرف أعلاه لتعرف كيف تُستعمل، ثم انقر أنبوب الاختبار لتطبيقها.
+        </div>
+        <div class="mt-3 text-[12px] font-bold text-slate-400 leading-relaxed bg-white/5 border border-white/10 rounded-2xl px-3.5 py-2.5">
+          🧼 <b class="text-slate-200">نصيحة مخبرية:</b> اشطف الأنبوب بين اختبارين مختلفين، فالرواسب القديمة قد تخفي الراسب الجديد!
+        </div>
+      </aside>
+
+      <!-- طاولة المختبر -->
+      <section class="lg:col-span-6 order-1 lg:order-2 rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-b from-slate-800 via-slate-900 to-slate-950 shadow-2xl relative">
+        <div class="flex items-center justify-between px-4 pt-3 text-2xl opacity-90">
+          <span>🧫</span><span class="hidden sm:inline text-base font-black text-cyan-200 bg-white/5 border border-white/10 rounded-full px-3 py-1">🔬 طاولة التجارب</span><span>⚗️</span>
+        </div>
+        <div class="relative h-[478px] sm:h-[492px]">
+          <div class="bench absolute bottom-0 inset-x-0 h-24 rounded-t-xl"></div>
+          <span class="absolute bottom-24 right-4 text-4xl hidden md:block float-slow">🔬</span>
+          <span class="absolute bottom-24 left-4 text-3xl hidden md:block">🧤🥽</span>
+          <span class="absolute bottom-[104px] right-[22%] text-xl opacity-80 hidden sm:block">🧪</span>
+          <span class="absolute bottom-[104px] left-[22%] text-xl opacity-80 hidden sm:block">⚗️</span>
+
+          <div class="absolute inset-x-0 bottom-14 flex justify-center">
+            <div class="relative flex flex-col items-center">
+              <div id="dropEl" class="drop-el">💧</div>
+              <div id="gasLabel" class="absolute -top-12 inset-x-0 text-center z-40 opacity-0 transition-all duration-300 pointer-events-none">
+                <span id="gasLabelText" class="inline-block bg-white text-slate-800 font-black text-sm rounded-full px-3.5 py-1.5 shadow-xl border-2 border-cyan-300">💨 فقاعات غازية!</span>
+              </div>
+              <div id="litmusResult" class="absolute top-[118px] opacity-0 scale-75 transition-all duration-500 z-30 flex flex-col items-center gap-1" style="left:-88px">
+                <div class="text-[10px] font-black bg-black/50 rounded-full px-2 py-0.5 whitespace-nowrap">ورق عباد الشمس</div>
+                <div id="litmusStrip" class="w-10 h-[84px] rounded-md border-[3px] border-white shadow-xl transition-colors duration-700" style="background:#2563eb"></div>
+                <div id="litmusCaption" class="text-[11px] font-black bg-white text-slate-800 rounded-full px-2 py-0.5 shadow">أزرق</div>
+              </div>
+              <div id="testTube" class="test-tube" role="button" tabindex="0" aria-label="أنبوب الاختبار: انقر لتطبيق الأداة المختارة" title="انقر هنا لتطبيق الاختبار">
+                <div id="liquidEl" class="tube-liquid"></div>
+                <div id="precipEl" class="tube-precip"></div>
+                <div id="bubblesEl" class="absolute inset-0 z-20 pointer-events-none"></div>
+                <div class="tube-ticks"></div>
+              </div>
+              <div class="tube-rack"></div>
+              <div id="sampleLabel" class="mt-2.5 bg-amber-300 text-slate-900 font-black text-sm rounded-full px-4 py-1.5 shadow-lg border-2 border-amber-100 rotate-[-1deg]">عينة مجهولة</div>
+            </div>
+          </div>
+        </div>
+        <div class="px-4 pb-2">
+          <div id="tubeStatus" class="bg-black/35 border border-white/10 rounded-2xl px-4 py-2.5 text-sm font-bold text-center text-slate-100 leading-relaxed">الأنبوب جاهز... اختر أداة من الرف ثم انقر الأنبوب 🧪</div>
+        </div>
+        <!-- سلم pH داخل المختبر -->
+        <div class="px-4 sm:px-8 pb-5 pt-2">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-black text-sm">🎨 سلم الأس الهيدروجيني pH</span>
+            <span id="phRevealText" class="text-xs font-black bg-white/8 bg-white/5 border border-white/15 rounded-full px-3 py-1 text-slate-300">pH مجهول — أجرِ اختبار المؤشر الملون 🌈</span>
+          </div>
+          <div dir="ltr" class="relative pt-7">
+            <div id="phMarker" class="absolute top-0 z-10 hidden flex-col items-center transition-all duration-700" style="left:46%">
+              <span id="phMarkerVal" class="bg-yellow-300 text-slate-900 text-[11px] font-black rounded-full px-2 py-0.5 shadow">7</span>
+              <span class="ph-marker-tri"></span>
+            </div>
+            <div id="gamePhScale" class="flex h-9 rounded-xl overflow-hidden border-2 border-white/25 shadow-lg"></div>
+            <div class="flex justify-between text-[11px] font-black mt-1.5">
+              <span class="text-rose-300">1 ← حمضي</span><span class="text-emerald-300">7 متعادل</span><span class="text-violet-300">قاعدي ← 14</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- دفتر الملاحظات والمرجع -->
+      <aside class="lg:col-span-3 order-3 rounded-3xl bg-slate-900/85 border border-white/10 p-4 shadow-xl h-fit">
+        <div class="flex gap-1.5">
+          <button class="tab-btn active" data-tab="observations">📓 ملاحظاتي</button>
+          <button class="tab-btn" data-tab="reference">📚 المرجع</button>
+          <button class="tab-btn" data-tab="safetytab">🛡️ السلامة</button>
+        </div>
+
+        <div id="tab-observations" class="mt-3">
+          <div id="logList" class="space-y-2 h-[420px] overflow-y-auto pl-1">
+            <div id="logEmpty" class="text-center text-slate-400 font-bold text-sm py-10 leading-relaxed">📓 دفترك فارغ...<br>أجرِ أول اختبار لتسجيل ملاحظاتك هنا!</div>
+          </div>
+        </div>
+
+        <div id="tab-reference" class="mt-3 hidden">
+          <h4 class="font-black text-sm mb-1.5">🎨 ألوان المؤشر الملون</h4>
+          <div dir="ltr" class="flex h-7 rounded-lg overflow-hidden border border-white/20 text-[9px] font-black text-white" id="refPhScale"></div>
+          <p class="text-[11px] text-slate-400 font-bold mt-1">1 أحمر ← 7 أخضر ← 14 بنفسجي غامق</p>
+          <h4 class="font-black text-sm mt-4 mb-1.5">🔍 الكشف عن الأيونات بالرواسب</h4>
+          <div class="space-y-1.5 text-[12.5px] font-bold text-slate-200">
+            <div class="flex items-center gap-2 bg-white/5 rounded-xl px-2.5 py-1.5"><span class="dot-ion" style="background:#2563eb"></span><span><b class="text-blue-300">Cu²⁺</b> + NaOH ← راسب <b class="text-blue-300">أزرق</b></span></div>
+            <div class="flex items-center gap-2 bg-white/5 rounded-xl px-2.5 py-1.5"><span class="dot-ion" style="background:#92400e"></span><span><b class="text-amber-300">Fe³⁺</b> + NaOH ← راسب <b class="text-amber-300">بني محمر</b></span></div>
+            <div class="flex items-center gap-2 bg-white/5 rounded-xl px-2.5 py-1.5"><span class="dot-ion" style="background:#16a34a"></span><span><b class="text-emerald-300">Fe²⁺</b> + NaOH ← راسب <b class="text-emerald-300">أخضر</b></span></div>
+            <div class="flex items-center gap-2 bg-white/5 rounded-xl px-2.5 py-1.5"><span class="dot-ion" style="background:#f8fafc"></span><span><b>Cl⁻</b> + AgNO₃ ← راسب <b>أبيض</b> AgCl</span></div>
+            <div class="flex items-center gap-2 bg-white/5 rounded-xl px-2.5 py-1.5"><span class="dot-ion" style="background:#f8fafc"></span><span><b>SO₄²⁻</b> + BaCl₂ ← راسب <b>أبيض</b> BaSO₄</span></div>
+            <div class="flex items-center gap-2 bg-white/5 rounded-xl px-2.5 py-1.5"><span class="text-lg">💨</span><span><b class="text-rose-300">H⁺</b> + Zn ← فقاعات <b>H₂</b> تفرقع!</span></div>
+          </div>
+          <h4 class="font-black text-sm mt-4 mb-1.5">🗞️ ورق عباد الشمس</h4>
+          <div class="space-y-1.5 text-[12.5px] font-bold text-slate-200">
+            <div class="bg-white/5 rounded-xl px-2.5 py-1.5">🟦 الأزرق ← <span class="text-rose-300">أحمر</span> في المحلول الحمضي</div>
+            <div class="bg-white/5 rounded-xl px-2.5 py-1.5">🟥 الأحمر ← <span class="text-blue-300">أزرق</span> في المحلول القاعدي</div>
+          </div>
+        </div>
+
+        <div id="tab-safetytab" class="mt-3 hidden">
+          <h4 class="font-black text-sm mb-2">🛡️ قواعد السلامة الذهبية</h4>
+          <ul class="space-y-2 text-[13px] font-bold text-slate-200 leading-relaxed">
+            <li class="bg-white/5 rounded-xl px-3 py-2">🥽🧤 نظارات وقفازات ومئزر قبل أي تجربة.</li>
+            <li class="bg-white/5 rounded-xl px-3 py-2">🚫 لا تتذوّق ولا تستنشق المحاليل مباشرة.</li>
+            <li class="bg-white/5 rounded-xl px-3 py-2">🧪 أضف الحمض إلى الماء... وتذكّر: لا تصب الماء في الحمض المركز!</li>
+            <li class="bg-white/5 rounded-xl px-3 py-2">🗑️ النفايات الكيميائية تُجمع في أوعية مخصصة، لا في البالوعة.</li>
+            <li class="bg-white/5 rounded-xl px-3 py-2">🧼 اغسل يديك قبل مغادرة المختبر.</li>
+            <li class="bg-white/5 rounded-xl px-3 py-2">🌿 عادل المحاليل الحمضية قبل صرفها لحماية الأسماك والنباتات.</li>
+          </ul>
+          <button class="pict-info w-full mt-3 flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-3 text-right transition" data-msg="🐟🌿 خطر على البيئة المائية: هذه المواد تقتل الأسماك والنباتات. لا تصبها في المجاري أو الأودية أبداً.">
+            <span class="pict-diamond"><span>🐟</span></span><span class="font-black text-sm">خطر على البيئة<br><span class="text-[11px] text-slate-400">لا تصب في البالوعة!</span></span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ شاشة النهاية ============ -->
+  <section id="endScreen" class="hidden">
+    <div class="max-w-3xl mx-auto mt-6 rounded-[2rem] bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-amber-300/50 shadow-2xl shadow-amber-900/30 p-6 sm:p-10 text-center relative overflow-hidden">
+      <span class="absolute top-4 right-5 text-4xl float-slow">🎓</span>
+      <span class="absolute top-4 left-5 text-4xl float-slow" style="animation-delay:1s">🧑‍🔬</span>
+      <div class="text-7xl mb-2">🏆</div>
+      <h2 class="text-3xl sm:text-4xl font-black">تهانينا يا <span id="certName" class="text-amber-300">بطل الكيمياء</span>!</h2>
+      <p class="text-slate-300 font-bold mt-2 leading-relaxed">أكملت رحلة مختبر المحاليل كاملة: قياس pH 🎨 • الكشف عن الأيونات 🔍 • السلامة والبيئة 🛡️</p>
+      <div id="endStars" class="text-5xl mt-4 tracking-wider">⭐⭐⭐</div>
+      <div id="endGrade" class="mt-3 inline-block bg-amber-400/15 border border-amber-300/40 text-amber-100 font-black rounded-full px-5 py-2">🏆 ممتاز</div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-7">
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-3"><div class="text-2xl">💎</div><div id="endScore" class="font-black text-xl text-amber-300">0</div><div class="text-[11px] font-bold text-slate-400">النقاط</div></div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-3"><div class="text-2xl">⏱️</div><div id="endTime" class="font-black text-xl text-cyan-300">00:00</div><div class="text-[11px] font-bold text-slate-400">الوقت</div></div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-3"><div class="text-2xl">🎯</div><div id="endAccuracy" class="font-black text-xl text-emerald-300">0%</div><div class="text-[11px] font-bold text-slate-400">صواب من أول مرة</div></div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-3"><div class="text-2xl">🛡️</div><div id="endSafety" class="font-black text-xl text-lime-300">100%</div><div class="text-[11px] font-bold text-slate-400">مؤشر السلامة</div></div>
+      </div>
+
+      <div class="text-right bg-white/5 border border-white/10 rounded-2xl p-4 mt-6">
+        <h4 class="font-black mb-2">📚 ماذا تعلمت اليوم؟</h4>
+        <ul class="space-y-1.5 text-sm font-semibold text-slate-200 leading-relaxed">
+          <li>✅ pH أقل من 7 = حمضي، = 7 متعادل، أكبر من 7 = قاعدي.</li>
+          <li>✅ الرواسب الملوّنة تكشف الأيونات المعدنية: Cu²⁺ أزرق، Fe³⁺ بني محمر، Fe²⁺ أخضر.</li>
+          <li>✅ AgNO₃ يكشف Cl⁻ وBaCl₂ يكشف SO₄²⁻ براسب أبيض.</li>
+          <li>✅ نعادل المياه الحمضية قبل صرفها في الأودية حمايةً للأسماك والنباتات 🌿🐟</li>
+        </ul>
+        <p id="endPlayed" class="text-xs font-bold text-slate-400 mt-3">أنجزت 12 مهمة مخبرية بنجاح!</p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-center mt-7">
+        <button id="restartBtn" class="bg-gradient-to-l from-amber-400 to-orange-500 text-slate-900 font-black text-lg rounded-2xl px-7 py-3.5 shadow-xl transition hover:scale-105 active:scale-95">🔄 العب من جديد</button>
+        <button id="homeBtn" class="bg-white/8 bg-white/5 border border-white/20 hover:bg-white/15 font-black text-lg rounded-2xl px-7 py-3.5 transition">🏠 العودة للبداية</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ نافذة الإجابة ============ -->
+<div id="answerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3">
+  <div id="answerCard" class="w-full max-w-2xl max-h-[92vh] overflow-y-auto bg-slate-900 border-2 border-cyan-400/30 rounded-3xl p-5 sm:p-7 shadow-2xl pop-in">
+    <div class="flex items-center justify-between gap-2">
+      <span id="answerMissionLabel" class="bg-cyan-500/20 text-cyan-200 border border-cyan-300/30 text-xs font-black rounded-full px-3 py-1">المهمة 1</span>
+      <button id="closeAnswerBtn" class="w-9 h-9 rounded-full bg-white/5 border border-white/15 hover:bg-rose-500/30 font-black transition" title="إغلاق والعودة للتجربة">✕</button>
+    </div>
+    <h3 id="answerQuestion" class="text-xl sm:text-2xl font-black mt-3 leading-relaxed">...</h3>
+    <div id="answerOptions" class="space-y-2.5 mt-4"></div>
+    <div id="answerFeedback" class="hidden mt-4 rounded-2xl px-4 py-3 font-black text-sm leading-relaxed"></div>
+    <div id="answerExplanation" class="hidden mt-3 bg-emerald-500/12 bg-emerald-500/10 border border-emerald-300/30 rounded-2xl px-4 py-3.5">
+      <div class="font-black text-emerald-300 mb-1">🔬 التفسير العلمي:</div>
+      <p id="explanationText" class="text-sm font-semibold leading-relaxed text-emerald-50"></p>
+    </div>
+    <button id="nextMissionBtn" class="hidden w-full mt-5 bg-gradient-to-l from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 font-black text-lg rounded-2xl py-3.5 shadow-xl transition hover:scale-[1.02] active:scale-95">المهمة التالية ➜</button>
+  </div>
+</div>
+
+<!-- ============ نافذة تحدي السلامة ============ -->
+<div id="safetyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3">
+  <div id="safetyCard" class="w-full max-w-xl max-h-[92vh] overflow-y-auto bg-slate-900 border-2 border-rose-400/40 rounded-3xl p-5 sm:p-7 shadow-2xl pop-in text-center">
+    <span class="bg-rose-500/20 text-rose-200 border border-rose-300/30 text-xs font-black rounded-full px-3 py-1">⚡ تحدي سلامة سريع +80 نقطة</span>
+    <div class="flex justify-center mt-5 mb-3"><span class="pict-diamond big"><span id="safetyPict">☠️</span></span></div>
+    <div id="safetyPictLabel" class="font-black text-rose-200 text-sm">رمز الخطر</div>
+    <h3 id="safetyQuestion" class="text-xl sm:text-2xl font-black mt-2 leading-relaxed text-right">...</h3>
+    <div id="safetyOptions" class="space-y-2.5 mt-4 text-right"></div>
+    <div id="safetyFeedback" class="hidden mt-4 rounded-2xl px-4 py-3 font-black text-sm leading-relaxed text-right"></div>
+    <div id="safetyExplanation" class="hidden mt-3 bg-emerald-500/10 border border-emerald-300/30 rounded-2xl px-4 py-3.5 text-right">
+      <div class="font-black text-emerald-300 mb-1">✅ أحسنت! تذكّر دائماً:</div>
+      <p id="safetyExplanationText" class="text-sm font-semibold leading-relaxed text-emerald-50"></p>
+    </div>
+    <button id="safetyContinueBtn" class="hidden w-full mt-5 bg-gradient-to-l from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 font-black text-lg rounded-2xl py-3.5 shadow-xl transition hover:scale-[1.02] active:scale-95">متابعة ➜</button>
+  </div>
+</div>
+
+<!-- ============ نافذة المستوى ============ -->
+<div id="levelModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3">
+  <div class="w-full max-w-xl bg-slate-900 border-2 border-cyan-400/30 rounded-3xl p-6 sm:p-8 shadow-2xl pop-in text-center">
+    <div id="levelIcon" class="text-6xl mb-2">🎨</div>
+    <h3 id="levelTitle" class="text-2xl sm:text-3xl font-black">المستوى الأول</h3>
+    <p id="levelDesc" class="text-slate-300 font-semibold leading-relaxed mt-2"></p>
+    <div class="text-right bg-white/5 border border-white/10 rounded-2xl p-4 mt-4">
+      <div class="font-black text-cyan-200 mb-1.5">🎯 أهداف التعلم:</div>
+      <ul id="levelGoals" class="space-y-1.5 text-sm font-semibold text-slate-200 leading-relaxed list-none"></ul>
+    </div>
+    <div class="mt-3 bg-amber-400/10 border border-amber-300/25 rounded-2xl px-4 py-3 text-sm font-bold text-amber-100 leading-relaxed">🇲🇦 <span id="levelFact"></span></div>
+    <button id="levelContinueBtn" class="w-full mt-5 bg-gradient-to-l from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 font-black text-lg rounded-2xl py-3.5 shadow-xl transition hover:scale-[1.02] active:scale-95">يالله، إلى المختبر! 🧪</button>
+  </div>
+</div>
+
+<!-- ============ نافذة المساعدة ============ -->
+<div id="helpModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3">
+  <div class="w-full max-w-lg bg-slate-900 border-2 border-white/15 rounded-3xl p-6 shadow-2xl pop-in">
+    <div class="flex items-center justify-between">
+      <h3 class="text-xl font-black">🎮 طريقة اللعب</h3>
+      <button id="closeHelpBtn" class="w-9 h-9 rounded-full bg-white/5 border border-white/15 hover:bg-rose-500/30 font-black transition">✕</button>
+    </div>
+    <ol class="space-y-2.5 mt-4 text-[15px] font-semibold leading-relaxed text-slate-200">
+      <li>🧪 اختر أداة اختبار من رف الكواشف على الجانب.</li>
+      <li>👆 انقر أنبوب الاختبار في وسط الطاولة لتطبيقها ورؤية التفاعل.</li>
+      <li>📓 اقرأ ملاحظتك المسجلة في الدفتر واستنتج طبيعة المحلول أو الأيون.</li>
+      <li>🔄 اشطف الأنبوب بين الاختبارات المختلفة.</li>
+      <li>✍️ بعد إنجاز الاختبار المطلوب يصبح زر الإجابة أخضر — انقر عليه وأجب!</li>
+      <li>💡 نسيت شيئاً؟ زر التلميح يرشدك لكنه يخصم 20 نقطة.</li>
+    </ol>
+    <button id="closeHelpBtn2" class="w-full mt-5 bg-cyan-600 hover:bg-cyan-500 font-black rounded-2xl py-3 transition">فهمت، هيّا نلعب! 🚀</button>
+  </div>
+</div>
+
+<!-- تنبيه -->
+<div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] bg-slate-900/95 border-2 border-cyan-300/40 text-slate-50 font-bold text-sm rounded-2xl px-5 py-3.5 shadow-2xl max-w-[92vw] text-center leading-relaxed"></div>
+
+<script>
+/* ================= البيانات التعليمية ================= */
+const PH_COLORS = ['#dc2626','#ef4444','#f97316','#fb923c','#facc15','#fde047','#22c55e','#2dd4bf','#3b82f6','#6366f1','#8b5cf6','#a855f7','#9333ea','#7e22ce'];
+const PH_NAMES = ['أحمر قاتم','أحمر','أحمر برتقالي','برتقالي','أصفر برتقالي','أصفر','أخضر','أخضر مزرق','أزرق','أزرق بنفسجي','بنفسجي','بنفسجي غامق','بنفسجي داكن','بنفسجي قاتم جداً'];
+const PH_EXAMPLES = {
+  1:'حمض مركز قوي جداً مثل حمض الكلوريدريك المركز في المختبر. ⚠️ مآكل وخطير جداً!',
+  2:'أحمر قوي: عصير الليمون 🍋 وخل المطبخ. حمضي بوضوح!',
+  3:'أحمر برتقالي: عصير الطماطم 🍅 وحمض كلوريدريك مخفف في المختبر.',
+  4:'برتقالي: مطر حمضي 🌧️ وبعض عصائر الفواكه. حمضي.',
+  5:'أصفر برتقالي: مطر المنطقة الصناعية 🌧️🏭 أقل حموضة من الحمضيات.',
+  6:'أصفر: قريب من التعادل لكنه ما يزال حمضياً قليلاً.',
+  7:'أخضر: الماء المقطر النقي 💧 متعادل تماماً، لا حمضي ولا قاعدي.',
+  8:'أخضر مزرق: ماء البحر 🌊 قاعدي قليلاً (حوالي 8.2 على سواحل المغرب).',
+  9:'أزرق: ماء البحر ومواد تنظيف خفيفة. قاعدي ضعيف.',
+  10:'أزرق بنفسجي: محلول الصابون 🧼 وبيكربونات الصوديوم. قاعدي.',
+  11:'بنفسجي: محاليل تنظيف أقوى. قاعدي ملحوظ.',
+  12:'بنفسجي غامق: ماء الجافيل المخفف ومحاليل قاعدية قوية. ⚠️ بحذر!',
+  13:'بنفسجي داكن: محلول هيدروكسيد الصوديوم المركز NaOH. مآكل!',
+  14:'أقصى قاعدية: محاليل قلوية مركزة جداً. خطيرة على الجلد والعينين! 🥽'
+};
+
+const TOOLS = [
+  {id:'universal', name:'المؤشر الملون العالمي', sub:'pH 1–14', icon:'🌈', desc:'🌈 بضع قطرات منه تكشف قيمة pH التقريبية من لونه في السلم. الأداة الأساسية لمعرفة هل المحلول حمضي أم قاعدي أم متعادل.'},
+  {id:'litmusBlue', name:'ورق عباد الشمس الأزرق', sub:'كاشف الحمض', icon:'🟦', desc:'🟦 يبقى أزرق في المحلول القاعدي والمتعادل، ويتحوّل إلى الأحمر فقط في المحلول الحمضي.'},
+  {id:'litmusRed', name:'ورق عباد الشمس الأحمر', sub:'كاشف القاعدة', icon:'🟥', desc:'🟥 يبقى أحمر في المحلول الحمضي والمتعادل، ويتحوّل إلى الأزرق فقط في المحلول القاعدي.'},
+  {id:'naoh', name:'هيدروكسيد الصوديوم', sub:'NaOH', icon:'🧪', desc:'🧪 كاشف الأيونات المعدنية: يعطي رواسب ملوّنة مميزة — أزرق مع Cu²⁺، بني محمر مع Fe³⁺، أخضر مع Fe²⁺.'},
+  {id:'agno3', name:'نترات الفضة', sub:'AgNO₃', icon:'⚪', desc:'⚪ يكشف أيونات الكلوريد Cl⁻: يتكوّن راسب أبيض من كلوريد الفضة AgCl.'},
+  {id:'bacl2', name:'كلوريد الباريوم', sub:'BaCl₂', icon:'🧂', desc:'🧂 يكشف أيونات الكبريتات SO₄²⁻: يتكوّن راسب أبيض من كبريتات الباريوم BaSO₄ لا يذوب في الماء. ⚠️ سام، استعمل القفازات!'},
+  {id:'zinc', name:'قطعة الزنك', sub:'Zn', icon:'🔩', desc:'🔩 مع المحلول الحمضي ينتج فوراناً من غاز الهيدروجين H₂ الذي يفرقع مع لهب صغير. لا فوران = ليس حمضياً.'},
+  {id:'caco3', name:'كربونات الكالسيوم', sub:'CaCO₃', icon:'⬜', desc:'⬜ مع الحمض يفور مطلقاً غاز CO₂ ويستهلك أيونات H⁺ فيتجه المحلول نحو التعادل. يُستعمل لمعادلة التربة الحمضية والمياه الصناعية.'}
+];
+
+const LEVELS = {
+  1:{icon:'🎨', title:'المستوى الأول: قياس الأس الهيدروجيني pH', desc:'كل محلول له شخصية: حمضي لاذع، قاعدي صابوني، أو متعادل هادئ. تعلّم كيف تكشف شخصيته بالألوان!', goals:['التمييز بين المحلول الحمضي والقاعدي والمتعادل','استعمال المؤشر الملون العالمي وورق عباد الشمس','قراءة قيمة pH من السلم 1 إلى 14'], fact:'ماء البحر على سواحل المغرب pH≈8.2 (قاعدي قليلاً)، بينما عصير الليمون البلدي pH≈2!'},
+  2:{icon:'🔍', title:'المستوى الثاني: الكشف عن الأيونات', desc:'أيونات صغيرة لا تُرى بالعين، لكنها تفضح نفسها برواسب ملوّنة جميلة! أضف الكاشف الصحيح واكتشف السر.', goals:['الكشف عن Cu²⁺ وFe³⁺ وFe²⁺ بهيدروكسيد الصوديوم NaOH','الكشف عن Cl⁻ بنترات الفضة AgNO₃','الكشف عن SO₄²⁻ بكلوريد الباريوم BaCl₂'], fact:'لون المحلول وحده لا يكفي دائماً للتأكد... الاختبار الكيميائي الدقيق هو الحكم النهائي!'},
+  3:{icon:'🛡️', title:'المستوى الثالث: السلامة والمخاطر البيئية', desc:'كيميائي حقيقي يحمي نفسه وبيئته. تعلّم التصرف الصحيح عند الانسكاب، وافهم أخطار الأمطار الحمضية وتلوث الأودية.', goals:['التعامل الآمن مع انسكاب الأحماض في المختبر','فهم أسباب الأمطار الحمضية وآثارها','معادلة المياه الصناعية الحمضية قبل صرفها في الأودية'], fact:'في المغرب، حماية الأودية من التلوث الصناعي تحمي مياه الشرب والفلاحة والثروة السمكية 🐟'}
+};
+
+const MISSIONS = [
+  {level:1, icon:'🍋', title:'عصير الليمون الطازج', sampleLabel:'عينة 1: عصير ليمون 🍋',
+   context:'عصير ليمون بلدي معصور حديثاً. لونه أصفر باهت شفاف ورائحته منعشة. ما طبيعته؟',
+   objective:'استعمل المؤشر الملون العالمي 🌈 لقياس pH وتحديد الطبيعة.',
+   hint:'اختر «المؤشر الملون العالمي» من الرف ثم انقر الأنبوب. لاحظ لون المؤشر وقارنه بسلم pH أسفل الطاولة.',
+   requiredGroups:[['universal']],
+   solution:{ph:2, color:'#fde68a', ions:['H+']},
+   question:'ما نتيجة قياس pH لعصير الليمون؟',
+   options:['محلول قاعدي، pH ≈ 12','محلول حمضي، pH ≈ 2','محلول متعادل، pH = 7','محلول حمضي ضعيف، pH ≈ 6'], correct:1,
+   explanation:'تلوّن المؤشر بالأحمر في السلم أي pH≈2. الليمون يحتوي حمض الستريك وأيونات H⁺ بوفرة، لذلك فهو محلول حمضي. تنبيه المختبر: تعرفنا عليه هنا في أنبوب آمن — وفي المختبر الحقيقي لا نتذوّق أي شيء أبداً! 🚫👅'},
+
+  {level:1, icon:'💧', title:'الماء المقطر النقي', sampleLabel:'عينة 2: ماء مقطر 💧',
+   context:'ماء مقطر نقي من قارورة المختبر، عديم اللون والرائحة. هل تغيّر ورق عباد الشمس معه؟ لنكتشف بـالمؤشر الملون.',
+   objective:'استعمل المؤشر الملون العالمي 🌈 لقياس pH هذا الماء.',
+   hint:'نفس الطريقة: المؤشر الملون ثم النقر على الأنبوب. أي لون يظهر عند الرقم 7 في السلم؟',
+   requiredGroups:[['universal']],
+   solution:{ph:7, color:'#bae6fd', ions:[]},
+   question:'ما طبيعة الماء المقطر وقيمة pH الخاصة به؟',
+   options:['محلول حمضي، pH ≈ 1','محلول قاعدي، pH ≈ 13','محلول متعادل، pH = 7','محلول حمضي، pH ≈ 4'], correct:2,
+   explanation:'أعطى المؤشر اللون الأخضر وهو لون الدرجة 7 في السلم. الماء المقطر لا يحتوي أيونات H⁺ زائدة ولا OH⁻ زائدة، لذلك فتحويل ورق عباد الشمس لا يحدث: إنه متعادل.'},
+
+  {level:1, icon:'🧼', title:'محلول ماء الصابون', sampleLabel:'عينة 3: ماء صابون 🧼',
+   context:'ماء الغسيل برغوة الصابون المنزلي. ملمسه لزج قليلاً على الأصابع. هل هو حمضي مثل الليمون؟',
+   objective:'استعمل المؤشر الملون 🌈 أو ورق عباد الشمس الأحمر 🟥 لكشف طبيعته.',
+   hint:'جرّب المؤشر الملون العالمي، أو ورق عباد الشمس الأحمر: هل يتحوّل إلى الأزرق؟',
+   requiredGroups:[['universal','litmusRed']],
+   solution:{ph:10, color:'#fbcfe8', ions:['OH-']},
+   question:'ما طبيعة محلول الصابون وقيمة pH التقريبية له؟',
+   options:['محلول قاعدي، pH ≈ 10','محلول حمضي، pH ≈ 3','محلول متعادل، pH = 7','محلول قاعدي مركّز جداً، pH ≈ 14'], correct:0,
+   explanation:'تلوّن المؤشر بالأزرق البنفسجي (pH≈10) وورق عباد الشمس الأحمر تحوّل إلى الأزرق. الصابون محلول قاعدي يحتوي أيونات OH⁻، لذلك يجعل الماء لزج الملمس وينظّف الدهون.'},
+
+  {level:2, icon:'🔵', title:'محلول أزرق غامض اللون', sampleLabel:'عينة 4: محلول أزرق 🔵',
+   context:'محلول أزرق اللون شفاف تماماً. اشتبه المختبر أنه محلول كبريتات النحاس، لكن علينا إثبات ذلك بالتجربة!',
+   objective:'أضف محلول هيدروكسيد الصوديوم NaOH 🧪 قطرة قطرة ولاحظ الراسب.',
+   hint:'اختر «هيدروكسيد الصوديوم NaOH» من الرف ثم انقر الأنبوب. انظر إلى لون الراسب في قاع الأنبوب جيداً.',
+   requiredGroups:[['naoh']],
+   solution:{ph:5, color:'#2563eb', ions:['Cu2+','SO4 2-']},
+   question:'ما الأيون المعدني الموجود؟ وماذا لاحظت مع NaOH؟',
+   options:['Fe³⁺ — راسب بني محمر','Zn²⁺ — راسب أبيض','Cu²⁺ — راسب أزرق من Cu(OH)₂','Fe²⁺ — راسب أخضر'], correct:2,
+   explanation:'مع NaOH تكوّن راسب أزرق هلامي من هيدروكسيد النحاس(II) Cu(OH)₂. هذا هو الاختبار المميز لأيونات Cu²⁺، وهي أيضاً سبب اللون الأزرق الأصلي للمحلول.'},
+
+  {level:2, icon:'🟤', title:'محلول أصفر بنّي', sampleLabel:'عينة 5: محلول أصفر 🟤',
+   context:'محلول أصفر يميل إلى البنّي، شفاف، من أملاح الحديد. حدد هل حديده ثنائي أم ثلاثي بالتجربة.',
+   objective:'أضف محلول NaOH 🧪 ولاحظ لون الراسب المتكوّن.',
+   hint:'استعمل NaOH كما في المهمة السابقة: أي لون سيظهر هذه المرة؟ أزرق؟ أم شيء آخر تماماً؟',
+   requiredGroups:[['naoh']],
+   solution:{ph:3, color:'#d97706', ions:['Fe3+','Cl-']},
+   question:'ما الأيون المعدني الموجود في هذا المحلول؟',
+   options:['Fe³⁺ — أعطى راسباً بنيّاً محمرّاً Fe(OH)₃','Cu²⁺ — أعطى راسباً أزرق','Zn²⁺ — أعطى راسباً أبيض','لا يوجد أي راسب مع NaOH'], correct:0,
+   explanation:'تكوّن راسب بني محمر من هيدروكسيد الحديد الثلاثي Fe(OH)₃، وهذا الاختبار يميّز Fe³⁺ عن Fe²⁺ (راسبه أخضر) وعن Cu²⁺ (راسبه أزرق).'},
+
+  {level:2, icon:'🟢', title:'محلول أخضر باهت', sampleLabel:'عينة 6: محلول أخضر 🟢',
+   context:'محلول أخضر باهت من أملاح الحديد أيضاً، لكن لونه مختلف عن سابقه. أكّد نوع أيونه المعدني مع NaOH.',
+   objective:'أضف محلول NaOH 🧪 ولاحظ لون الراسب الناتج.',
+   hint:'NaOH مجدداً! لكن احفظ اللون جيداً: هل الراسب أخضر كما في عنوان العينة؟',
+   requiredGroups:[['naoh']],
+   solution:{ph:5, color:'#4ade80', ions:['Fe2+','Cl-']},
+   question:'ما الأيون المعدني الموجود في المحلول الأخضر؟',
+   options:['Fe³⁺ — راسب بني محمر','Cu²⁺ — راسب أزرق','Zn²⁺ — راسب أبيض','Fe²⁺ — راسب أخضر من Fe(OH)₂'], correct:3,
+   explanation:'تكوّن راسب أخضر من هيدروكسيد الحديد الثنائي Fe(OH)₂. تنبيه جميل: هذا الراسب الأخضر يتحوّل تدريجياً إلى البني بفعل أكسجة هواء المختبر لأنه يتأكسد إلى Fe³⁺!'},
+
+  {level:2, icon:'⚪', title:'محلول ملحي عديم اللون', sampleLabel:'عينة 7: محلول ملحي ⚪',
+   context:'محلول عديم اللون والرائحة يشتبه أنه محلول كلوريد الصوديوم (ملح الطعام المذاب). كيف نثبت وجود Cl⁻؟',
+   objective:'استعمل محلول نترات الفضة AgNO₃ ⚪ ولاحظ إن ظهر راسب أبيض.',
+   hint:'اختر «نترات الفضة AgNO₃» من الرف وانقر الأنبوب. راسب أبيض يفضح أيونات الكلوريد!',
+   requiredGroups:[['agno3']],
+   solution:{ph:7, color:'#e0f2fe', ions:['Cl-','Na+']},
+   question:'ماذا حدث عند إضافة AgNO₃؟ وماذا نستنتج؟',
+   options:['تكوّن راسب أزرق، إذن يوجد Cu²⁺','تكوّن راسب أبيض من AgCl، إذن يوجد Cl⁻','لم يتكوّن أي راسب، إذن لا يوجد أي أيون','فوران غاز، إذن يوجد H⁺'], correct:1,
+   explanation:'تفاعل Ag⁺ مع Cl⁻ يعطي راسباً أبيض من كلوريد الفضة AgCl لا يذوب في الماء: Ag⁺ + Cl⁻ → AgCl↓. هذا هو الاختبار الكلاسيكي للكشف عن أيونات الكلوريد.'},
+
+  {level:2, icon:'🧂', title:'محلول عديم اللون... مجهول الأنيون', sampleLabel:'عينة 8: محلول مجهول 🧂',
+   context:'محلول عديم اللون آخر. هل يحتوي أيونات الكبريتات SO₄²⁻ أم الكلوريد Cl⁻؟ لكل سؤال كاشفه الخاص!',
+   objective:'استعمل محلول كلوريد الباريوم BaCl₂ 🧂 ولاحظ الراسب الأبيض.',
+   hint:'اختر «كلوريد الباريوم BaCl₂». إذا ظهر راسب أبيض من BaSO₄ فالأيون هو SO₄²⁻. (تنبيه: BaCl₂ سام — قفازات دائماً!)',
+   requiredGroups:[['bacl2']],
+   solution:{ph:7, color:'#e0f2fe', ions:['SO4 2-','Na+']},
+   question:'ماذا حدث مع BaCl₂؟ وماذا نستنتج؟',
+   options:['تكوّن راسب أزرق، إذن يوجد Cu²⁺','فوران غاز CO₂، إذن يوجد H⁺','تكوّن راسب أبيض من BaSO₄، إذن يوجد SO₄²⁻','تغيّر لون الورق إلى الأحمر، إذن حمضي'], correct:2,
+   explanation:'تفاعل Ba²⁺ مع SO₄²⁻ يعطي راسباً أبيض مستقراً من كبريتات الباريوم BaSO₄ لا يذوب في الماء ولا في الأحماض المخففة. هذا هو الاختبار المميز لأيونات الكبريتات.'},
+
+  {level:3, icon:'💨', title:'المحلول الحمضي الذي يفور', sampleLabel:'عينة 9: حمض مجهول 💨',
+   context:'محلول عديم اللون مجهول. عندما نضيف إليه قطعة زنك أو مسحوق كربونات الكالسيوم يبدأ بالفوران الشديد. ما سر هذا الفوران؟',
+   objective:'أضف قطعة الزنك Zn 🔩 أو كربونات الكالسيوم CaCO₃ ⬜ إلى الأنبوب ولاحظ الفقاعات.',
+   hint:'جرّب «قطعة الزنك» أو «كربونات الكالسيوم»: أيهما اخترت ستظهر فقاعات الغاز. ماذا يعني الفوران مع الحمض؟',
+   requiredGroups:[['zinc','caco3']],
+   solution:{ph:2, color:'#e0f2fe', ions:['H+','Cl-']},
+   question:'فوران الغاز عند إضافة Zn أو CaCO₃ يدل على وجود...',
+   options:['أيونات OH⁻ القاعدية','أيونات H⁺ — مع Zn ينتج H₂ ومع CaCO₃ ينتج CO₂','أيونات Cu²⁺ الزرقاء','أيونات SO₄²⁻'], correct:1,
+   explanation:'الحمض غني بأيونات H⁺: مع الزنك Zn + 2H⁺ → Zn²⁺ + H₂↑ (غاز الهيدروجين يفرقع مع لهب)، ومع CaCO₃ ينتج غاز CO₂. الفوران هو توقيع وجود H⁺ بوفرة!'},
+  {level:3, icon:'⚠️', title:'انسكاب حمض في المختبر!', sampleLabel:'عينة 10: حمض منسكب ⚠️',
+   context:'أثناء التجربة انسكب محلول حمض كلوريدريك مخفف على حافة طاولة المختبر! أولاً قِس خطورته بالمؤشر، ثم اختر التصرف الآمن الصحيح.',
+   objective:'استعمل المؤشر الملون 🌈 لقياس pH المحلول المنسكب، ثم فكّر في التصرف الآمن.',
+   hint:'المؤشر الملون أولاً: أي درجة خطورة يكشفها؟ ثم تذكّر: الحمض مآكل، لا يُلمس ولا يُصب في البالوعة قبل معادلته.',
+   requiredGroups:[['universal']],
+   solution:{ph:1, color:'#fee2e2', ions:['H+','Cl-']},
+   question:'pH المحلول ≈ 1 وانسكب على الطاولة. ما التصرف الآمن والصحيح؟',
+   options:['ألمسه بيدي وأمسحه بمنديل عادي ثم أصبه في البالوعة','أتذوّقه بحذر لأتأكد من نوعه قبل التنظيف','أسكب عليه ماءً وفيراً وأتركه يجري في البالوعة دون معالجة','أرتدي النظارات والقفازات، أغطّي الانسكاب ببيكربونات الصوديوم ومادة ماصة، أجمعه في وعاء النفايات الكيميائية ثم أشطف المكان بالماء'], correct:3,
+   explanation:'pH≈1 يعني حمضاً قوياً مآكلاً يحرق الجلد والعينين ويتلف المعادن. التصرف الصحيح: حماية شخصية (نظارات 🥽 وقفازات 🧤)، معادلة ببيكربونات الصوديوم، جمع النفايات الكيميائية في وعاء مخصص، ثم الشطف. لا تذوّق أبداً! 🚫'},
+
+  {level:3, icon:'🌧️', title:'مطر المنطقة الصناعية', sampleLabel:'عينة 11: ماء مطر 🌧️',
+   context:'جُمعت عينة من ماء المطر في يوم ماطر قرب منطقة صناعية كبيرة كتلك المحيطة بالدار البيضاء. المؤشر سيكشف مفاجأة غير سارة...',
+   objective:'استعمل المؤشر الملون 🌈 لقياس pH عينة المطر.',
+   hint:'المؤشر الملون: هل سيكون أخضر (7) كالمطر النظيف، أم شيئاً آخر يميل للأصفر البرتقالي؟',
+   requiredGroups:[['universal']],
+   solution:{ph:5, color:'#dbeafe', ions:['H+']},
+   question:'ما تفسير حموضة هذا المطر؟ وما خطره الرئيسي؟',
+   options:['الأمطار الحمضية مفيدة دائماً لأنها تغذي التربة والبحيرات','سببها الوحيد هو ثقب طبقة الأوزون','لا تؤثر إلا على المباني في المدن الكبيرة','غازات SO₂ وأكاسيد النيتروجين من المصانع والسيارات تذوب في بخار الماء فتتكوّن أحماض تذيب الحجر الجيري وتحميض التربة والماء'], correct:3,
+   explanation:'pH≈5 أقل من 7: إنه مطر حمضي. غازا SO₂ وNOₓ من المصانع وعوادم السيارات يتفاعلان مع بخار الماء فيتكونا حمضي الكبريت والنيتريك. هذا المطر يذيب تماثيل وأبنية الحجر الجيري، ويحمّض التربة والبحيرات فيقتل الأسماك والنباتات.'},
+
+  {level:3, icon:'🏭', title:'إنقاذ الوادي من مياه المصنع', sampleLabel:'عينة 12: ماء مصنع 🏭',
+   context:'مصنع ينتج مياهاً حمضية خطيرة. لا يجوز صرفها في الوادي قبل معالجتها وإلا قتلت الأسماك والنباتات! مهمتك الأخيرة كبطل مختبر: عادلها بنفسك.',
+   objective:'1) قِس pH بالمؤشر 🌈. 2) أضف مسحوق CaCO₃ ⬜ لمعادلة الحمض. 3) أعد القياس للتأكد.',
+   hint:'الخطوة 1: المؤشر الملون. الخطوة 2: كربونات الكالسيوم CaCO₃ ستفور بغاز CO₂ وتستهلك H⁺ حتى يصبح pH≈7. ثم اختر خطة المعالجة الصحيحة.',
+   requiredGroups:[['universal'],['caco3']],
+   solution:{ph:3, color:'#fed7aa', ions:['H+','SO4 2-']},
+   question:'ما خطة المعالجة الصحيحة قبل تصريف مياه المصنع في الوادي؟',
+   options:['أضيف CaCO₃ (أو حليب الجير Ca(OH)₂ صناعياً) تدريجياً مع التحريك حتى يصبح pH≈7 بالمؤشر، أترك الراسب يستقر، ثم أصرف الماء المعالج فقط','أصرفها مباشرة في الوادي فالماء الجاري سيخففها حتماً','أضيف مزيداً من الحمض حتى تتعادل مع قاعدية النهر','أضيف NaOH مركزاً بكميات كبيرة دون قياس، فالزيادة القاعدية لا تضر'], correct:0,
+   explanation:'المعادلة: CaCO₃ + 2H⁺ → Ca²⁺ + CO₂↑ + H₂O. بعدها صار pH≈7 (أعد قياسه بالمؤشر فصار أخضر!). في المصانع يُستعمل غالباً حليب الجير Ca(OH)₂ الأرخص. الماء المعالج فقط يحمي أسماك الوادي ونباتاته 🌿🐟 — أحسنت يا بطل البيئة!'}
+];
+
+const SAFETY_CHALLENGES = [
+  {after:2, pict:'☠️', label:'رمز الخطر: سام', question:'ظهر هذا الرمز الأحمر 💎 على قارورة في المختبر. ماذا يعني؟ وكيف تتعامل معها؟',
+   options:['مادة آمنة تماماً ويمكن تذوّقها','مادة سامة خطيرة: لا تلمسها ولا تستنشقها، ارتِدِ القفازات والنظارات واغسل يديك بعد العمل','مادة غذائية تُحفظ في المطبخ','يمكن صبّها في البالوعة بعد الاستعمال'], correct:1,
+   explanation:'☠️ تعني «سام» (Toxique): قد تقتل إذا ابتُلعت أو استُنشقت أو لامست الجلد. أبعدها عن الطعام، تعامل معها بحماية كاملة، واجمع نفاياتها كمواد خطرة.'},
+  {after:5, pict:'🐟', label:'خطر على البيئة المائية', question:'قارورة عليها صورة سمكة وشجرة ميتتين. كيف تتصرف مع نفاياتها بعد التجربة؟',
+   options:['أصبّها في حوض الغسيل فالماء الكثير يخففها','أسكبها في أقرب وادٍ لأنها ماء في النهاية','أتركها مفتوحة لتتبخر في هواء المختبر','لا أصبّها في البالوعة ولا في الأودية، بل أجمعها في وعاء النفايات الكيميائية الخطرة المخصص'], correct:3,
+   explanation:'🐟🌿 تعني «خطر على البيئة» (Dangereux pour l\'environnement): هذه المواد تقتل الأسماك والنباتات المائية وتموّل تربة الأودية. حماية مجارينا وأوديتنا مسؤولية كل كيميائي مغربي 🇲🇦'},
+  {after:8, pict:'🥽', label:'معدات الوقاية الشخصية', question:'ستبدأ تجربة بحمض قوي وكواشف كيميائية. ما الذي يجب ارتداؤه قبل البدء؟',
+   options:['نظارات واقية 🥽 وقفازات 🧤 ومئزر مخبر 🥼','ملابس الرياضة وحذاء كرة القدم ⚽','لا شيء، فالتجربة قصيرة','سماعات الأذن 🎧 وقبعة شمسية 🧢'], correct:0,
+   explanation:'🥽🧤🥼 النظارات تحمي العينين من الرذاذ الحمضي والقفازات تحمي الجلد والمئزر يحمي الملابس والجسم. الوقاية دائماً قبل التجربة، وليس بعد وقوع الحادث!'},
+  {after:10, pict:'✋', label:'مادة مآكلة', question:'علامة يد تحترق بقطرات تعني «مآكل». ماذا تعني هذه المادة؟ وكيف تتعامل معها؟',
+   options:['عصير ليمون لذيذ آمن على الجلد','ماء نقي بارد على اليدين','مادة عطرية للاستنشاق العميق','مادة مآكلة تتلف الجلد والعينين وبعض المعادن، تُعامل بقفازات ونظارات وبحذر شديد'], correct:3,
+   explanation:'✋⚠️ «مآكل» (Corrosif) كالأحماض المركزة وهيدروكسيد الصوديوم: يسبّب حروقاً كيميائية خطيرة. لا تلمسه أبداً بيد مجردة، وإذا لامس جلدك اغسل فوراً بماء وفير وأخبر الأستاذ.'}
+];
+
+/* ================= الصوت (Web Audio API) ================= */
+let audioCtx = null, soundOn = true;
+function ensureAudio(){ try{ if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); }catch(e){} }
+function tone(freq, dur, type, vol, delay, slideTo){
+  if(!soundOn) return; ensureAudio(); if(!audioCtx) return;
+  try{
+    const t = audioCtx.currentTime + (delay||0);
+    const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.type = type||'sine'; osc.frequency.setValueAtTime(freq, t);
+    if(slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(30,slideTo), t+dur);
+    g.gain.setValueAtTime(vol||0.14, t); g.gain.exponentialRampToValueAtTime(0.001, t+dur);
+    osc.connect(g); g.connect(audioCtx.destination); osc.start(t); osc.stop(t+dur+0.02);
+  }catch(e){}
+}
+function playClick(){ tone(650,0.06,'sine',0.10,0); }
+function playDrop(){ tone(760,0.20,'sine',0.18,0,240); }
+function playSuccess(){ [523,659,784,1047].forEach((f,i)=>tone(f,0.22,'sine',0.15,i*0.10)); }
+function playFanfare(){ [523,659,784,1047,784,1047,1319,1568].forEach((f,i)=>tone(f,0.30,'triangle',0.16,i*0.13)); }
+function playError(){ tone(150,0.28,'sawtooth',0.11,0,110); tone(110,0.28,'square',0.06,0.05,80); }
+function playBubbleSound(){ for(let i=0;i<6;i++) tone(300+Math.random()*650,0.09,'sine',0.10,i*0.09+Math.random()*0.04); }
+function playPop(){ for(let i=0;i<4;i++){ tone(850,0.07,'square',0.12,i*0.16,180); tone(450+Math.random()*300,0.08,'sine',0.10,i*0.16); } }
+
+/* ================= حالة اللعبة ================= */
+let currentMissionIdx = 0, startMissionIdx = 0;
+let score = 0, safety = 100, elapsed = 0, timerInterval = null;
+let selectedTool = null, performed = new Set();
+let missionAttempts = 0, hintUsed = false, animating = false;
+let currentPH = 7;
+let firstTryCorrect = 0, totalAttempts = 0;
+let safetyAttempts = 0, pendingSafety = null, pendingAfterSafety = false;
+let safetyDone = new Set();
+let toastTimer = null;
+
+const $ = id => document.getElementById(id);
+function currentMission(){ return MISSIONS[currentMissionIdx]; }
+function phColor(ph){ const i = Math.max(1, Math.min(14, Math.round(ph))); return PH_COLORS[i-1]; }
+function phName(ph){ const i = Math.max(1, Math.min(14, Math.round(ph))); return PH_NAMES[i-1]; }
+function phNature(ph){ return ph < 7 ? 'حمضي' : (ph > 7 ? 'قاعدي' : 'متعادل'); }
+function formatTime(s){ const m = Math.floor(s/60), r = s%60; return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0'); }
+function toolById(id){ return TOOLS.find(t=>t.id===id); }
+
+function showToast(msg, dur){
+  const t = $('toast'); t.textContent = msg; t.classList.remove('hidden'); t.classList.add('pop-in');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>{ t.classList.add('hidden'); }, dur||3200);
+}
+function showModal(el){ el.classList.remove('hidden'); el.classList.add('flex'); }
+function hideModal(el){ el.classList.add('hidden'); el.classList.remove('flex'); }
+
+function addScore(points){
+  score = Math.max(0, score + points);
+  $('scoreVal').textContent = score;
+  if(points !== 0){
+    const s = document.createElement('span');
+    s.className = 'score-float ' + (points>0 ? 'positive' : 'negative');
+    s.textContent = (points>0 ? '+' : '') + points;
+    $('scoreWrap').appendChild(s); setTimeout(()=>s.remove(), 1250);
+  }
+}
+function updateSafetyUI(){
+  document.querySelectorAll('.safety-fill').forEach(el=>{
+    el.style.width = safety + '%';
+    el.style.background = safety > 55 ? 'linear-gradient(90deg,#22c55e,#84cc16)' : (safety > 30 ? 'linear-gradient(90deg,#f59e0b,#f97316)' : 'linear-gradient(90deg,#ef4444,#dc2626)');
+  });
+  document.querySelectorAll('.safety-text').forEach(el=>{ el.textContent = safety + '%'; });
+}
+
+function launchConfetti(count){
+  const colors = ['#22d3ee','#34d399','#fbbf24','#f472b6','#a78bfa','#f87171','#ffffff'];
+  for(let i=0;i<(count||70);i++){
+    const p = document.createElement('div'); p.className = 'confetti-piece';
+    const sz = 6 + Math.random()*8;
+    p.style.left = Math.random()*100 + 'vw'; p.style.width = sz+'px'; p.style.height = (sz*0.6)+'px';
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    if(Math.random()>0.6) p.style.borderRadius = '50%';
+    document.body.appendChild(p);
+    const drift = (Math.random()*160-80);
+    p.animate([
+      { transform:'translateY(-20px) rotate(0deg)', opacity:1 },
+      { transform:`translate(${drift}px, 108vh) rotate(${Math.random()*720-360}deg)`, opacity:0.85 }
+    ], { duration: 2600 + Math.random()*2200, delay: Math.random()*350, easing:'cubic-bezier(.2,.8,.4,1)' });
+    setTimeout(()=>p.remove(), 5600);
+  }
+}
+
+/* ================= بناء الواجهة ================= */
+function buildTools(){
+  const grid = $('toolsGrid');
+  grid.innerHTML = TOOLS.map(t =>
+    `<button type="button" class="tool-btn" data-tool="${t.id}">
+       <span class="text-[26px] leading-none">${t.icon}</span>
+       <span class="text-[11px] sm:text-xs font-black leading-tight text-center">${t.name}</span>
+       <span class="text-[9px] font-black bg-black/35 border border-white/20 rounded-full px-1.5 py-0.5 text-cyan-200">${t.sub}</span>
+     </button>`).join('');
+  grid.querySelectorAll('.tool-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> selectTool(btn.dataset.tool));
+  });
+}
+function selectTool(toolId){
+  if(animating) return;
+  selectedTool = toolId; ensureAudio(); playClick();
+  document.querySelectorAll('.tool-btn').forEach(b=> b.classList.toggle('selected-tool', b.dataset.tool===toolId));
+  const t = toolById(toolId);
+  $('toolInfo').innerHTML = `<div class="flex items-start gap-2.5"><span class="text-3xl leading-none">${t.icon}</span><div><div class="font-black">${t.name} <span class="text-[10px] bg-cyan-500/25 border border-cyan-300/30 rounded-full px-2 py-0.5 text-cyan-100">${t.sub}</span></div><p class="mt-1 text-cyan-50/90">${t.desc}</p><p class="mt-1.5 font-black text-amber-200 text-xs">👆 الآن انقر أنبوب الاختبار في المنتصف!</p></div></div>`;
+  $('tubeStatus').textContent = `اخترت: ${t.icon} ${t.name} — انقر الأنبوب لتطبيق الاختبار 🧪`;
+}
+
+function buildPhScale(containerId, mode){
+  const c = $(containerId); if(!c) return; c.innerHTML = '';
+  for(let ph=1; ph<=14; ph++){
+    const el = document.createElement(mode==='ref' ? 'div' : 'button');
+    if(mode!=='ref') el.type = 'button';
+    el.className = 'ph-seg'; el.style.background = PH_COLORS[ph-1]; el.textContent = ph;
+    el.title = 'pH = ' + ph;
+    if(mode==='start'){
+      el.addEventListener('click', ()=>{
+        ensureAudio(); playClick();
+        $('phInfoText').innerHTML = `<span class="inline-block w-4 h-4 rounded align-middle ml-1 border border-white/40" style="background:${PH_COLORS[ph-1]}"></span><b>pH = ${ph} — محلول ${phNature(ph)}:</b> ${PH_EXAMPLES[ph]}`;
+      });
+    }
+    if(mode==='game'){
+      el.addEventListener('click', ()=>{ playClick(); showToast(`🎨 درجة pH = ${ph} تعني محلولاً ${phNature(ph)}`, 2400); });
+    }
+    c.appendChild(el);
+  }
+}
+
+function showPhInfo(ph){
+  const el = $('phInfoText'); if(!el) return;
+  el.innerHTML = `<span class="inline-block w-4 h-4 rounded align-middle ml-1 border border-white/40" style="background:${PH_COLORS[ph-1]}"></span><b>pH = ${ph} — محلول ${phNature(ph)}:</b> ${PH_EXAMPLES[ph]}`;
+}
+
+/* ================= دفتر الملاحظات ================= */
+function addLog(icon, title, text){
+  const empty = $('logEmpty'); if(empty) empty.remove();
+  const entry = document.createElement('div'); entry.className = 'log-entry';
+  entry.innerHTML = `<div class="text-[22px] leading-none mt-0.5 flex-shrink-0">${icon}</div><div class="min-w-0"><div class="font-black text-cyan-200 text-[13px]">${title}</div><p class="text-[13px] font-semibold leading-relaxed text-slate-200">${text}</p></div>`;
+  const list = $('logList'); list.appendChild(entry); list.scrollTop = list.scrollHeight;
+}
+
+/* ================= محرك التفاعلات الكيميائية ================= */
+function getReaction(toolId){
+  const sol = currentMission().solution;
+  const ph = currentPH, ions = sol.ions;
+  switch(toolId){
+    case 'universal': {
+      const strongColored = ions.some(i=>['Cu2+','Fe3+','Fe2+'].includes(i));
+      const text = strongColored
+        ? `أضفت قطرات المؤشر فتلوّن بلون «${phName(ph)}» في السلم رغم اللون الأصلي الغامق للمحلول، أي pH≈${ph} وهو محلول ${phNature(ph)}.`
+        : `تلوّن المحلول بلون «${phName(ph)}» في سلم pH، إذن pH≈${ph} والمحلول ${phNature(ph)}.`;
+      return { text, short:`🌈 المؤشر: لون ${phName(ph)} ← pH≈${ph} (${phNature(ph)})`, liquidColor:phColor(ph), revealPh:ph };
+    }
+    case 'litmusBlue': {
+      if(ph < 7) return { text:'تحوّل ورق عباد الشمس الأزرق إلى الأحمر فوراً! هذه علامة المحلول الحمضي.', short:'🟦←🟥 الورق الأزرق صار أحمر: المحلول حمضي', litmusColor:'#dc2626', litmusLabel:'أحمر' };
+      return { text: ph > 7 ? 'بقي ورق عباد الشمس أزرق دون أي تغيير: إذن المحلول ليس حمضياً (هو قاعدي).' : 'بقي ورق عباد الشمس أزرق دون تغيير: المحلول متعادل أو قاعدي، لا حمضي.', short:'🟦 الورق الأزرق لم يتغيّر: ليس حمضياً', litmusColor:'#2563eb', litmusLabel:'أزرق' };
+    }
+    case 'litmusRed': {
+      if(ph > 7) return { text:'تحوّل ورق عباد الشمس الأحمر إلى الأزرق! هذه علامة المحلول القاعدي الغني بـ OH⁻.', short:'🟥←🟦 الورق الأحمر صار أزرق: المحلول قاعدي', litmusColor:'#2563eb', litmusLabel:'أزرق' };
+      return { text: ph < 7 ? 'بقي ورق عباد الشمس أحمر دون تغيير: المحلول ليس قاعدياً (هو حمضي).' : 'بقي الورق أحمر دون تغيير: المحلول متعادل أو حمضي، لا قاعدي.', short:'🟥 الورق الأحمر لم يتغيّر: ليس قاعدياً', litmusColor:'#dc2626', litmusLabel:'أحمر' };
+    }
+    case 'naoh': {
+      if(ions.includes('Cu2+')) return { text:'تكوّن راسب أزرق هلامي من هيدروكسيد النحاس Cu(OH)₂ في قاع الأنبوب، وصار السائل فوقه أفتح لوناً. هذا الاختبار يثبت وجود Cu²⁺!', short:'🧪 راسب أزرق Cu(OH)₂ ← يوجد Cu²⁺', liquidColor:'rgba(147,197,253,0.55)', precipColor:'#2563eb', precipHeight:46 };
+      if(ions.includes('Fe3+')) return { text:'تكوّن راسب بني محمر من هيدروكسيد الحديد الثلاثي Fe(OH)₃. هذا لون مميز جداً ولا يشبه أي راسب آخر!', short:'🧪 راسب بني محمر Fe(OH)₃ ← يوجد Fe³⁺', liquidColor:'rgba(253,230,138,0.5)', precipColor:'#92400e', precipHeight:46 };
+      if(ions.includes('Fe2+')) return { text:'تكوّن راسب أخضر من هيدروكسيد الحديد الثنائي Fe(OH)₂. لاحظ: سيتحوّل تدريجياً إلى البني بفعل هواء المختبر.', short:'🧪 راسب أخضر Fe(OH)₂ ← يوجد Fe²⁺', liquidColor:'rgba(187,247,208,0.55)', precipColor:'#15803d', precipHeight:46 };
+      if(ions.includes('Zn2+')) return { text:'تكوّن راسب أبيض من هيدروكسيد الزنك Zn(OH)₂ يذوب في فائض NaOH.', short:'🧪 راسب أبيض ← يوجد Zn²⁺', liquidColor:'rgba(226,232,240,0.5)', precipColor:'#f1f5f9', precipHeight:42 };
+      if(ph < 7) return { text:'لم يظهر أي راسب ملوّن. حدثت معادلة صامتة بين القليل من NaOH وأيونات H⁺ دون مشاهدة تغيّر بصري.', short:'🧪 لا راسب ملوّن — لا أيون معدني ملون هنا' };
+      return { text:'لم يتكوّن أي راسب ولم يتغيّر شيء. لا توجد هنا أيونات معدنية ترسّبها NaOH (المعادن الملونة تعطي رواسب دائماً).', short:'🧪 لا راسب إطلاقاً مع NaOH' };
+    }
+    case 'agno3': {
+      if(ions.includes('Cl-')) return { text:'تكوّن راسب أبيض من كلوريد الفضة AgCl فور إضافة القطرات! وجود Cl⁻ مؤكد.', short:'⚪ راسب أبيض AgCl ← يوجد Cl⁻', liquidColor:'rgba(224,242,254,0.55)', precipColor:'#f8fafc', precipHeight:42 };
+      return { text:'لم يتكوّن أي راسب أبيض. إذن لا توجد أيونات Cl⁻ في هذا المحلول (الملاحظة السلبية معلومة علمية أيضاً!).', short:'⚪ لا راسب أبيض ← لا يوجد Cl⁻' };
+    }
+    case 'bacl2': {
+      if(ions.includes('SO4 2-')) return { text:'تكوّن راسب أبيض كثيف من كبريتات الباريوم BaSO₄ لا يذوب. وجود SO₄²⁻ مؤكد!', short:'🧂 راسب أبيض BaSO₄ ← يوجد SO₄²⁻', liquidColor:'rgba(224,242,254,0.55)', precipColor:'#f8fafc', precipHeight:44 };
+      return { text:'لم يتكوّن أي راسب أبيض. إذن لا توجد أيونات SO₄²⁻ في هذا المحلول.', short:'🧂 لا راسب أبيض ← لا يوجد SO₄²⁻' };
+    }
+    case 'zinc': {
+      if(ph < 7) return { text:'فوران شديد وفقاعات غازية كثيرة! الزنك يتفاعل مع أيونات H⁺ منتجاً غاز الهيدروجين H₂: Zn + 2H⁺ → Zn²⁺ + H₂↑. الغاز يفرقع مع لهب صغير.', short:'🔩 فوران غاز H₂ مع الزنك ← المحلول حمضي غني بـ H⁺', bubbles:'gas', gasLabel:'💨 فقاعات H₂ — تفرقع!' };
+      return { text:'قطعة الزنك بقيت ساكنة دون أي فوران. إذن المحلول ليس حمضياً (الزنك يتفاعل فقط مع الأحماض).', short:'🔩 لا فوران مع الزنك ← ليس حمضياً' };
+    }
+    case 'caco3': {
+      if(ph < 7) return { text:'فوران قوي بغاز CO₂! كربونات الكالسيوم تستهلك أيونات H⁺: CaCO₃ + 2H⁺ → Ca²⁺ + CO₂↑ + H₂O، فيتجه المحلول نحو التعادل pH≈7.', short:'⬜ فوران CO₂ واستهلاك H⁺ ← أصبح pH≈7 بعد المعادلة', bubbles:'gas', gasLabel:'💨 فقاعات CO₂ — معادلة!', newPh:7, revealPh:7 };
+      return { text:'مسحوق CaCO₃ لم يفُز أبداً وبقي كما هو. إذن المحلول ليس حمضياً (لا H⁺ ليتفاعل معها).', short:'⬜ لا فوران مع CaCO₃ ← ليس حمضياً' };
+    }
+  }
+  return { text:'لا شيء ملحوظ.', short:'' };
+}
+
+function spawnBubbles(type){
+  const box = $('bubblesEl'); box.innerHTML = '';
+  const n = type==='gas' ? 24 : 10;
+  for(let i=0;i<n;i++){
+    const b = document.createElement('span'); b.className = 'bubble';
+    const sz = 5 + Math.random()*11;
+    b.style.width = sz+'px'; b.style.height = sz+'px';
+    b.style.left = (8 + Math.random()*80) + '%';
+    b.style.animationDelay = (Math.random()*0.7) + 's';
+    b.style.animationDuration = (1.3 + Math.random()*1.1) + 's';
+    box.appendChild(b);
+  }
+  setTimeout(()=>{ box.innerHTML=''; }, 2800);
+}
+
+function revealPh(ph){
+  const marker = $('phMarker');
+  marker.classList.remove('hidden'); marker.classList.add('flex');
+  const pct = ((ph-1)/13)*100;
+  marker.style.left = `calc(${pct}% - 22px)`;
+  $('phMarkerVal').textContent = ph;
+  $('phRevealText').innerHTML = `pH ≈ ${ph} • محلول ${phNature(ph)}`;
+  $('phRevealText').className = 'text-xs font-black rounded-full px-3 py-1 border ' + (ph<7 ? 'bg-rose-500/20 border-rose-300/40 text-rose-100' : ph>7 ? 'bg-violet-500/20 border-violet-300/40 text-violet-100' : 'bg-emerald-500/20 border-emerald-300/40 text-emerald-100');
+}
+
+function requirementsMet(){
+  return currentMission().requiredGroups.every(g => g.some(t => performed.has(t)));
+}
+function renderRequirements(){
+  const m = currentMission();
+  $('reqList').innerHTML = m.requiredGroups.map(g=>{
+    const done = g.some(t=>performed.has(t));
+    const label = g.map(t=>{ const tt=toolById(t); return tt? tt.icon+' '+tt.name : t; }).join(' أو ');
+    return `<span class="text-[11px] font-black rounded-full px-2.5 py-1 border ${done ? 'bg-emerald-500/25 border-emerald-300/50 text-emerald-100' : 'bg-black/25 border-white/15 text-slate-300'}">${done ? '✅ أُنجز' : '⏳'} ${label}</span>`;
+  }).join('');
+}
+function updateAnswerBtn(){
+  const met = requirementsMet();
+  const btn = $('answerBtn');
+  const base = 'font-black rounded-xl px-5 py-2.5 text-sm transition ';
+  if(met){ btn.className = base + 'bg-gradient-to-l from-emerald-500 to-teal-500 text-white pulse-btn hover:scale-105'; btn.textContent = '✅ يمكنك الإجابة الآن!'; $('requirementsText').textContent = '🎉 أكملت الاختبارات المطلوبة — سجّل إجابتك!'; $('requirementsText').className = 'text-xs font-black text-emerald-300'; }
+  else { btn.className = base + 'bg-slate-600 text-slate-300'; btn.textContent = '🔒 أجرِ الاختبار المطلوب أولاً'; $('requirementsText').textContent = '🔒 أجرِ الاختبار المطلوب أولاً لتفتح زر الإجابة'; $('requirementsText').className = 'text-xs font-bold text-slate-400'; }
+  renderRequirements();
+}
+
+function allRequiredTools(){
+  const s = new Set(); currentMission().requiredGroups.forEach(g=>g.forEach(t=>s.add(t))); return s;
+}
+
+function applyToolToTube(){
+  if(animating) return;
+  if(!selectedTool){
+    playError(); showToast('⚠️ اختر أولاً أداة اختبار من رف الكواشف 🧪 ثم انقر أنبوب الاختبار!');
+    const card = $('toolsCard'); card.classList.remove('shake-animation'); void card.offsetWidth; card.classList.add('shake-animation');
+    return;
+  }
+  const toolId = selectedTool, tool = toolById(toolId);
+  animating = true;
+  const drop = $('dropEl'); drop.classList.remove('drop-animation'); void drop.offsetWidth; drop.classList.add('drop-animation');
+  playDrop();
+  const tube = $('testTube'); tube.classList.remove('tube-shake'); void tube.offsetWidth; tube.classList.add('tube-shake');
+
+  setTimeout(()=>{
+    const m = currentMission();
+    const reaction = getReaction(toolId);
+
+    // حساب الاختبارات المطلوبة قبل التحديث
+    let newly = 0;
+    m.requiredGroups.forEach(g=>{
+      const was = g.some(t=>performed.has(t));
+      if(!was && g.includes(toolId)) newly++;
+    });
+    performed.add(toolId);
+
+    if(reaction.litmusColor){
+      const lr = $('litmusResult'); lr.classList.remove('opacity-0','scale-75');
+      $('litmusStrip').style.background = reaction.litmusColor;
+      $('litmusCaption').textContent = reaction.litmusLabel;
+    }
+    if(reaction.liquidColor !== undefined) $('liquidEl').style.background = reaction.liquidColor;
+    if(reaction.precipColor){
+      const pe = $('precipEl'); pe.style.backgroundColor = reaction.precipColor; pe.style.height = '0px';
+      setTimeout(()=>{ pe.style.height = (reaction.precipHeight||42) + 'px'; }, 120);
+    }
+    if(reaction.bubbles) spawnBubbles(reaction.bubbles);
+    if(reaction.gasLabel){
+      const gl = $('gasLabel'); $('gasLabelText').textContent = reaction.gasLabel;
+      gl.classList.remove('opacity-0'); setTimeout(()=>gl.classList.add('opacity-0'), 2600);
+    }
+    if(reaction.newPh !== undefined) currentPH = reaction.newPh;
+    if(reaction.revealPh !== undefined && reaction.revealPh !== null) revealPh(reaction.revealPh);
+
+    addLog(tool.icon, tool.name + ' (' + tool.sub + ')', reaction.text);
+    $('tubeStatus').textContent = reaction.short || reaction.text;
+
+    if(newly > 0){
+      addScore(50 * newly);
+      if(requirementsMet()){ setTimeout(()=>{ playSuccess(); showToast('✅ أحسنت! أكملت الاختبار المطلوب — زر الإجابة صار أخضر 🎉', 3400); }, 350); }
+    }
+    if(reaction.precipColor) playBubbleSound();
+    if(reaction.bubbles==='gas') playPop();
+    if(toolId==='caco3' && reaction.newPh===7 && currentMissionIdx===11){
+      setTimeout(()=> showToast('⚖️ تمت المعادلة! أعد استعمال المؤشر الملون 🌈 للتأكد أن pH أصبح ≈7', 3800), 700);
+    }
+    updateAnswerBtn();
+    animating = false;
+  }, 660);
+}
+
+function resetTubeVisual(recordLog){
+  const sol = currentMission().solution;
+  currentPH = sol.ph;
+  $('liquidEl').style.background = sol.color;
+  const pe = $('precipEl'); pe.style.height = '0px'; pe.style.backgroundColor = 'transparent';
+  $('bubblesEl').innerHTML = '';
+  $('gasLabel').classList.add('opacity-0');
+  $('litmusResult').classList.add('opacity-0','scale-75');
+  const marker = $('phMarker'); marker.classList.add('hidden'); marker.classList.remove('flex');
+  $('phRevealText').textContent = 'pH مجهول — أجرِ اختبار المؤشر الملون 🌈';
+  $('phRevealText').className = 'text-xs font-black bg-white/5 border border-white/15 rounded-full px-3 py-1 text-slate-300';
+  $('tubeStatus').textContent = '🧼 أنبوب نظيف جاهز! اختر أداة ثم انقر الأنبوب.';
+  if(recordLog) addLog('🧼','تنظيف الأنبوب','شُطف الأنبوب بالماء وجهُزت عينة جديدة من نفس المحلول. ملاحظاتك السابقة محفوظة في الدفتر أعلاه.');
+}
+
+/* ================= تحميل المهمة ================= */
+function loadMission(idx){
+  currentMissionIdx = idx;
+  const m = MISSIONS[idx];
+  performed = new Set(); missionAttempts = 0; hintUsed = false; selectedTool = null; animating = false;
+  currentPH = m.solution.ph;
+
+  document.querySelectorAll('.tool-btn').forEach(b=>{ b.classList.remove('selected-tool','hint-glow'); });
+  $('toolInfo').innerHTML = '👆 اختر أداة اختبار من الرف أعلاه لتعرف كيف تُستعمل، ثم انقر أنبوب الاختبار لتطبيقها.';
+  $('hintBox').classList.add('hidden');
+  $('hintBtn').innerHTML = '💡 تلميح <span class="opacity-80 text-xs">(−20 نقطة)</span>';
+
+  document.querySelectorAll('.level-pill').forEach(p=>{
+    const lv = parseInt(p.dataset.level);
+    p.classList.toggle('active', lv === m.level);
+    p.classList.toggle('done', lv < m.level);
+  });
+  $('missionProgressText').textContent = `المهمة ${idx+1} من ${MISSIONS.length}`;
+  $('missionProgressBar').style.width = Math.round(((idx+1)/MISSIONS.length)*100) + '%';
+  $('missionLevelBadge').textContent = 'المستوى ' + m.level + ' • ' + (m.level===1?'🎨 قياس pH':m.level===2?'🔍 الكشف عن الأيونات':'🛡️ السلامة والبيئة');
+  $('missionCounter').textContent = `مهمة ${idx+1} / ${MISSIONS.length}`;
+  $('missionTitle').textContent = m.icon + ' ' + m.title;
+  $('missionContext').textContent = m.context;
+  $('missionObjective').textContent = m.objective;
+  $('sampleLabel').textContent = m.sampleLabel;
+
+  resetTubeVisual(false);
+  $('tubeStatus').textContent = 'الأنبوب يحتوي العينة... اختر أداة من الرف ثم انقر الأنبوب 🧪';
+  updateAnswerBtn();
+  addLog('📋', `المهمة ${idx+1}: ${m.title}`, '🎯 ' + m.objective);
+}
+
+/* ================= نافذة الإجابة ================= */
+function openAnswerModal(){
+  ensureAudio();
+  if(!requirementsMet()){
+    playError();
+    showToast('🔒 لم تُجرِ الاختبار المطلوب بعد! اقرأ صندوق «المطلوب منك» 🎯 وطبّق الأداة على الأنبوب أولاً.', 3800);
+    const card = $('toolsCard'); card.classList.remove('shake-animation'); void card.offsetWidth; card.classList.add('shake-animation');
+    card.scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  const m = currentMission();
+  $('answerMissionLabel').textContent = `المهمة ${currentMissionIdx+1} • المستوى ${m.level}`;
+  $('answerQuestion').textContent = m.question;
+  $('answerFeedback').classList.add('hidden');
+  $('answerExplanation').classList.add('hidden');
+  $('nextMissionBtn').classList.add('hidden');
+  $('closeAnswerBtn').classList.remove('hidden');
+  buildOptions($('answerOptions'), m, (i,btn)=>evaluateAnswer(i,btn));
+  showModal($('answerModal'));
+}
+
+const LETTERS = ['أ','ب','ج','د'];
+function buildOptions(container, data, handler){
+  container.innerHTML = '';
+  data.options.forEach((opt,i)=>{
+    const b = document.createElement('button'); b.type='button'; b.className='option-btn';
+    b.innerHTML = `<span class="letter-badge">${LETTERS[i]}</span><span>${opt}</span>`;
+    b.addEventListener('click', ()=> handler(i,b));
+    container.appendChild(b);
+  });
+}
+
+function evaluateAnswer(i, btn){
+  const m = currentMission();
+  missionAttempts++; totalAttempts++; ensureAudio();
+  const fb = $('answerFeedback');
+  if(i === m.correct){
+    const pts = missionAttempts===1 ? 200 : missionAttempts===2 ? 120 : missionAttempts===3 ? 70 : 40;
+    if(missionAttempts===1) firstTryCorrect++;
+    addScore(pts);
+    btn.classList.add('correct');
+    document.querySelectorAll('#answerOptions .option-btn').forEach(b=> b.disabled = true);
+    fb.className = 'mt-4 rounded-2xl px-4 py-3 font-black text-sm leading-relaxed bg-emerald-500/20 border border-emerald-300/40 text-emerald-100';
+    fb.textContent = `🎉 إجابة صحيحة! كسبت +${pts} نقطة ${missionAttempts===1 ? '— أداء الكيميائي المثالي من أول مرة! ⭐' : ''}`;
+    fb.classList.remove('hidden');
+    $('explanationText').textContent = m.explanation;
+    $('answerExplanation').classList.remove('hidden');
+    $('closeAnswerBtn').classList.add('hidden');
+    const next = $('nextMissionBtn');
+    next.textContent = currentMissionIdx === MISSIONS.length-1 ? '🏆 عرض النتيجة النهائية' : 'المهمة التالية ➜';
+    next.classList.remove('hidden');
+    playSuccess(); launchConfetti(45);
+  } else {
+    addScore(-30); safety = Math.max(0, safety-5); updateSafetyUI();
+    btn.classList.add('wrong'); btn.disabled = true;
+    const card = $('answerCard'); card.classList.remove('shake-animation'); void card.offsetWidth; card.classList.add('shake-animation');
+    fb.className = 'mt-4 rounded-2xl px-4 py-3 font-black text-sm leading-relaxed bg-rose-500/20 border border-rose-300/40 text-rose-100';
+    fb.textContent = '❌ ليس بعد (−30 نقطة)! أغلق النافذة، راجع دفتر ملاحظاتك 📓 ولاحظ اللون أو الراسب الذي رأيته، ثم حاول مجدداً.' + (missionAttempts>=2 ? ' 💡 تلميح إضافي: فكّر في نتيجة الاختبار كما سجّلتها حرفياً في دفترك.' : '');
+    fb.classList.remove('hidden');
+    playError();
+  }
+}
+
+function advanceMission(){
+  if(currentMissionIdx >= MISSIONS.length-1){ finishGame(); return; }
+  const prevLevel = currentMission().level;
+  const nextIdx = currentMissionIdx + 1;
+  loadMission(nextIdx);
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(MISSIONS[nextIdx].level !== prevLevel){
+    addScore(100);
+    showLevelModal(MISSIONS[nextIdx].level);
+  }
+}
+
+$('nextMissionBtn').addEventListener('click', ()=>{
+  playClick(); hideModal($('answerModal'));
+  const sc = SAFETY_CHALLENGES.find(s=> s.after===currentMissionIdx && !safetyDone.has(s.after));
+  if(sc){ pendingAfterSafety = true; openSafetyModal(sc); }
+  else advanceMission();
+});
+$('closeAnswerBtn').addEventListener('click', ()=>{ playClick(); hideModal($('answerModal')); showToast('📓 راجع ملاحظاتك في الدفتر ثم جرّب إجابة أخرى — لا تستسلم يا بطل! 💪', 3000); });
+$('answerModal').addEventListener('click', e=>{ if(e.target.id==='answerModal' && !$('nextMissionBtn').classList.contains('hidden')===false){} });
+
+/* ================= تحدي السلامة ================= */
+function openSafetyModal(sc){
+  pendingSafety = sc; safetyAttempts = 0;
+  $('safetyPict').textContent = sc.pict;
+  $('safetyPictLabel').textContent = sc.label;
+  $('safetyQuestion').textContent = sc.question;
+  $('safetyFeedback').classList.add('hidden');
+  $('safetyExplanation').classList.add('hidden');
+  $('safetyContinueBtn').classList.add('hidden');
+  buildOptions($('safetyOptions'), sc, (i,btn)=>evaluateSafety(i,btn));
+  showModal($('safetyModal'));
+}
+function evaluateSafety(i, btn){
+  const sc = pendingSafety; if(!sc) return;
+  safetyAttempts++; ensureAudio();
+  const fb = $('safetyFeedback');
+  if(i === sc.correct){
+    const pts = safetyAttempts===1 ? 80 : 40;
+    addScore(pts); safetyDone.add(sc.after);
+    btn.classList.add('correct');
+    document.querySelectorAll('#safetyOptions .option-btn').forEach(b=> b.disabled = true);
+    fb.className = 'mt-4 rounded-2xl px-4 py-3 font-black text-sm leading-relaxed bg-emerald-500/20 border border-emerald-300/40 text-emerald-100 text-right';
+    fb.textContent = `🛡️ صحيح! كسبت +${pts} نقطة سلامة.`;
+    fb.classList.remove('hidden');
+    $('safetyExplanationText').textContent = sc.explanation;
+    $('safetyExplanation').classList.remove('hidden');
+    $('safetyContinueBtn').classList.remove('hidden');
+    playSuccess(); launchConfetti(30);
+  } else {
+    addScore(-20); safety = Math.max(0, safety-5); updateSafetyUI();
+    btn.classList.add('wrong'); btn.disabled = true;
+    const card = $('safetyCard'); card.classList.remove('shake-animation'); void card.offsetWidth; card.classList.add('shake-animation');
+    fb.className = 'mt-4 rounded-2xl px-4 py-3 font-black text-sm leading-relaxed bg-rose-500/20 border border-rose-300/40 text-rose-100 text-right';
+    fb.textContent = '⚠️ خطر! هذا الاختيار قد يعرّضك للأذى (−20). فكّر في سلامتك وسلامة زملائك والبيئة وحاول مجدداً.';
+    fb.classList.remove('hidden');
+    playError();
+  }
+}
+$('safetyContinueBtn').addEventListener('click', ()=>{
+  playClick(); hideModal($('safetyModal'));
+  if(pendingAfterSafety){ pendingAfterSafety = false; advanceMission(); }
+});
+
+/* ================= النوافذ التعليمية ================= */
+function showLevelModal(levelNum){
+  const L = LEVELS[levelNum]; if(!L) return;
+  $('levelIcon').textContent = L.icon;
+  $('levelTitle').textContent = L.title;
+  $('levelDesc').textContent = L.desc;
+  $('levelGoals').innerHTML = L.goals.map(g=>`<li>⭐ ${g}</li>`).join('');
+  $('levelFact').textContent = L.fact;
+  showModal($('levelModal'));
+}
+$('levelContinueBtn').addEventListener('click', ()=>{ playClick(); hideModal($('levelModal')); });
+
+/* ================= إنهاء اللعبة ================= */
+function finishGame(){
+  if(timerInterval){ clearInterval(timerInterval); timerInterval = null; }
+  const played = MISSIONS.length - startMissionIdx;
+  const avg = played > 0 ? score/played : 0;
+  let stars, grade;
+  if(avg >= 250){ stars='⭐⭐⭐'; grade='🏆 ممتاز — خبير مختبر كيمياء معتمد!'; }
+  else if(avg >= 180){ stars='⭐⭐☆'; grade='🥇 جيد جداً — كيميائي ماهر صاعد!'; }
+  else if(avg >= 110){ stars='⭐☆☆'; grade='🥈 جيد — واصل التدريب يا بطل!'; }
+  else { stars='🌱☆☆'; grade='🌱 بداية موفقة — التجارب القادمة أفضل!'; }
+
+  $('endStars').textContent = stars;
+  $('endStars').style.color = '#fbbf24';
+  $('endGrade').textContent = grade;
+  $('certName').textContent = ($('nameInput').value.trim() || 'بطل الكيمياء');
+  $('endScore').textContent = score;
+  $('endTime').textContent = formatTime(elapsed);
+  $('endAccuracy').textContent = played>0 ? Math.round((firstTryCorrect/played)*100) + '%' : '0%';
+  $('endSafety').textContent = safety + '%';
+  $('endPlayed').textContent = `أنجزت ${played} مهمة مخبرية • ${totalAttempts} محاولة إجابة • ${firstTryCorrect} إجابة صحيحة من أول مرة 🎯`;
+
+  hideModal($('answerModal')); hideModal($('safetyModal'));
+  $('gameScreen').classList.add('hidden');
+  $('endScreen').classList.remove('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+  playFanfare(); launchConfetti(140);
+  setTimeout(()=>launchConfetti(90), 900);
+}
+
+/* ================= بدء وإعادة ================= */
+function startGame(fromIdx){
+  ensureAudio();
+  startMissionIdx = fromIdx || 0;
+  score = 0; safety = 100; elapsed = 0; totalAttempts = 0; firstTryCorrect = 0;
+  safetyDone = new Set(); pendingAfterSafety = false; pendingSafety = null;
+  $('scoreVal').textContent = '0'; updateSafetyUI();
+  $('timerVal').textContent = '00:00'; const tm = $('timerValMobile'); if(tm) tm.textContent='00:00';
+  const name = $('nameInput').value.trim() || 'بطل الكيمياء';
+  $('playerNameLabel').textContent = '👋 ' + name;
+
+  $('logList').innerHTML = '<div id="logEmpty" class="text-center text-slate-400 font-bold text-sm py-10 leading-relaxed">📓 دفترك فارغ...<br>أجرِ أول اختبار لتسجيل ملاحظاتك هنا!</div>';
+
+  $('startScreen').classList.add('hidden');
+  $('endScreen').classList.add('hidden');
+  $('gameScreen').classList.remove('hidden');
+  hideModal($('answerModal')); hideModal($('safetyModal')); hideModal($('levelModal'));
+
+  if(timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(()=>{
+    elapsed++;
+    const txt = formatTime(elapsed);
+    $('timerVal').textContent = txt;
+    const tm2 = $('timerValMobile'); if(tm2) tm2.textContent = txt;
+  }, 1000);
+
+  loadMission(startMissionIdx);
+  window.scrollTo({top:0, behavior:'smooth'});
+  playSuccess();
+  setTimeout(()=> showLevelModal(MISSIONS[startMissionIdx].level), 350);
+}
+
+function goHome(){
+  if(timerInterval){ clearInterval(timerInterval); timerInterval = null; }
+  hideModal($('answerModal')); hideModal($('safetyModal')); hideModal($('levelModal')); hideModal($('helpModal'));
+  $('gameScreen').classList.add('hidden'); $('endScreen').classList.add('hidden');
+  $('startScreen').classList.remove('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ================= أحداث الواجهة ================= */
+$('startBtn').addEventListener('click', ()=> startGame(0));
+document.querySelectorAll('.start-level-btn').forEach(b=>{
+  b.addEventListener('click', ()=> startGame(parseInt(b.dataset.startIdx)));
+});
+$('restartBtn').addEventListener('click', ()=> startGame(0));
+$('homeBtn').addEventListener('click', ()=>{ playClick(); goHome(); });
+$('nameInput').addEventListener('keydown', e=>{ if(e.key==='Enter') startGame(0); });
+
+$('testTube').addEventListener('click', applyToolToTube);
+$('testTube').addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); applyToolToTube(); } });
+$('resetTubeBtn').addEventListener('click', ()=>{
+  if(animating) return; ensureAudio(); tone(320,0.25,'sine',0.12,0,720); playBubbleSound();
+  resetTubeVisual(true);
+});
+$('answerBtn').addEventListener('click', openAnswerModal);
+
+$('hintBtn').addEventListener('click', ()=>{
+  if(hintUsed){ showToast('💡 سبق أن استعملت تلميح هذه المهمة. راجع دفتر ملاحظاتك 📓!', 2800); return; }
+  hintUsed = true; ensureAudio(); addScore(-20); playClick();
+  $('hintText').textContent = currentMission().hint;
+  $('hintBox').classList.remove('hidden');
+  $('hintBtn').innerHTML = '💡 استُعمل التلميح ✓';
+  allRequiredTools().forEach(id=>{
+    document.querySelectorAll('.tool-btn').forEach(b=>{ if(b.dataset.tool===id) b.classList.add('hint-glow'); });
+  });
+  showToast('💡 التلميح يضيء الأداة المطلوبة باللون الأصفر في الرف!', 3200);
+});
+
+$('soundBtn').addEventListener('click', ()=>{
+  soundOn = !soundOn;
+  $('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+  if(soundOn){ ensureAudio(); playSuccess(); }
+  showToast(soundOn ? '🔊 الصوت يعمل' : '🔇 تم كتم الصوت', 1500);
+});
+$('helpBtn').addEventListener('click', ()=>{ ensureAudio(); playClick(); showModal($('helpModal')); });
+$('closeHelpBtn').addEventListener('click', ()=>{ playClick(); hideModal($('helpModal')); });
+$('closeHelpBtn2').addEventListener('click', ()=>{ playClick(); hideModal($('helpModal')); });
+
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    playClick();
+    document.querySelectorAll('.tab-btn').forEach(b=> b.classList.toggle('active', b===btn));
+    ['observations','reference','safetytab'].forEach(t=>{
+      const panel = $('tab-'+t); if(panel) panel.classList.toggle('hidden', t!==btn.dataset.tab);
+    });
+  });
+});
+document.querySelectorAll('.pict-info').forEach(el=>{
+  el.addEventListener('click', ()=>{ ensureAudio(); playClick(); showToast(el.dataset.msg, 5200); });
+});
+
+/* ================= التهيئة ================= */
+buildTools();
+buildPhScale('startPhScale','start');
+buildPhScale('gamePhScale','game');
+buildPhScale('refPhScale','ref');
+updateSafetyUI();
+showPhInfo(7);
+</script>
+</body>
+</html>
